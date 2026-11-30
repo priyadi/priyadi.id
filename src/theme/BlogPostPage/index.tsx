@@ -30,6 +30,7 @@ import {
   type PostStyle,
 } from '@site/src/lib/postStyle';
 import FloatingToc from './FloatingToc';
+import FootnotePopover from './FootnotePopover';
 import styles from './styles.module.css';
 
 // A table of contents is offered once a post has this many headings.
@@ -154,6 +155,7 @@ function Article({children}: {children: ReactNode}): ReactNode {
   const styleCss = useMemo(() => postStyleCss(style), [style]);
   const {headings, minLevel} = useHeadings();
   const header = useRef<HTMLElement>(null);
+  const body = useRef<HTMLDivElement>(null);
 
   return (
     <Layout>
@@ -186,10 +188,12 @@ function Article({children}: {children: ReactNode}): ReactNode {
           </header>
           {/* The id is how the feed generator finds the post body. */}
           <div
+            ref={body}
             id={blogPostContainerID}
             className={clsx('columns', 'markdown', 'prose')}>
             <MDXContent>{children}</MDXContent>
           </div>
+          <FootnotePopover container={body} />
           {headings.length >= FLOATING_TOC_MIN_HEADINGS && (
             <FloatingToc
               headings={headings}

@@ -432,6 +432,19 @@ html[data-theme='dark'] .theme-admonition.alert--secondary {
   padding-top: 1.25em;
 }
 
+/* On screen, a footnote opens beside its mark (see
+   src/theme/BlogPostPage/FootnotePopover.tsx), so the list at the end is only
+   for print, and for readers without JavaScript. */
+@media screen {
+  .prose[data-footnote-popups] > .footnotes {
+    display: none;
+  }
+}
+
+.prose a[data-footnote-ref][aria-expanded='true'] {
+  color: var(--c-accent);
+}
+
 /* ---------------------------------------------------------------------------
  * Figures: charts, maps, photos with a caption
  * ------------------------------------------------------------------------ */

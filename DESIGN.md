@@ -458,6 +458,19 @@ the margin beside the wide column has room, and it becomes a margin note
 instead: a label at 650 over the list on a soft rule, flat, with the current
 section in ink at 650 on a 2px ink rule.
 
+### Footnotes
+
+On screen a footnote mark opens its note beside it instead of jumping to the
+end of the post: a sans `caption` popover, paper with a soft rule border, 2px
+corners and the tooltip lift, the number in Faded Ink at 650 before the text.
+It sits below the mark (above when only that fits), inside the window, and
+closes on Escape or a click elsewhere; the open mark turns the accent. It
+grows out of the mark (fade, 0.375rem slide and 96% scale from the mark's
+position, 150ms) and shrinks back into it a little faster (110ms); with
+reduced motion it simply appears and disappears. The list
+at the end stays in the page but is hidden on screen; printed, or without
+JavaScript, the post keeps it under a soft rule and the marks link to it.
+
 ### Tool Frame (instrument pattern)
 
 A tool the reader feeds their own input (`DkimVerifier`) breaks out to the
