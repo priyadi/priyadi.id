@@ -292,6 +292,34 @@ h4 {
   margin-top: 0;
 }
 
+/* The opening paragraph of a post starts with an initial three lines deep,
+   in the face of the headline. src/remark/dropCap.ts marks the paragraph.
+   As a grid item, the paragraph contains the float.
+
+   A float sized for Newsreader rather than `initial-letter`: Chrome sizes
+   that from the face's cap-height metric, which a post's own display face
+   may not have right (Pricedown came out small and low). */
+.prose.markdown > p.drop-cap::first-letter {
+  float: left;
+  margin: 0.05em 0.07em 0 -0.02em;
+  /* The colour of the headline, ink unless a post sets its own. */
+  color: var(--ifm-heading-color);
+  font-family: var(--font-display);
+  font-size: 5.35em;
+  font-weight: var(--display-weight, 600);
+  line-height: 0.8;
+  text-shadow: var(--display-outline, none);
+}
+
+/* Blink and WebKit, the engines that know `initial-letter`, place the float
+   by the face's line metrics; Gecko by the glyph. A post's display face
+   corrects for that with --display-initial-shift: src/lib/postStyle.ts. */
+@supports (initial-letter: 1) or (-webkit-initial-letter: 1) {
+  .prose.markdown > p.drop-cap::first-letter {
+    margin-top: calc(0.05em - var(--display-initial-shift, 0em));
+  }
+}
+
 .prose a {
   color: inherit;
   text-decoration: underline;

@@ -267,6 +267,12 @@ pairing reads as a publication, not a blog theme.
 - **Body** (`body`): article prose at 1.25rem, dropping to 1.1875rem below
   48rem, line-height 1.6, inside a 42.5rem column (about 70 characters).
   `body-compact` is for story summaries, clamped to three lines.
+- **Initial**: the opening paragraph of a post starts with a drop cap three
+  lines deep, in the display face at its weight, colour and outline: ink
+  unless a post's costume sets its own, never the accent.
+  `src/remark/dropCap.ts` marks the paragraph; it is passed over, with no
+  initial, when it opens with something other than a letter or digit (inline
+  code, a footnote mark) or is shorter than three lines on a phone.
 - **Figure title** (`figure-title`): the bold sans title above a chart or map.
 - **UI** (`ui`): bylines, the table of contents, nav, tables, admonitions,
   details, and every control.

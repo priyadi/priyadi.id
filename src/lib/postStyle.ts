@@ -70,6 +70,13 @@ export type PostFont = {
   /** Line height of the headline. */
   leading?: number;
   /**
+   * How far Blink and WebKit set the drop cap of a post too low, in em of
+   * the initial. They place a floated initial by the face's line metrics
+   * (Gecko by the glyph itself), which suits the site's faces but leaves a
+   * face with tall or lopsided metrics hanging below its three lines.
+   */
+  initialShift?: number;
+  /**
    * A face that is not one of the site's own: declared by the page of a post
    * that uses it, not in custom.css, where the CSS minifier would drop it as
    * unused. `src` is a file in static/fonts.
@@ -106,6 +113,7 @@ export const POST_FONTS: Record<string, PostFont> = {
     // its capitals with a tail along the baseline.
     tracking: 0,
     leading: 1,
+    initialShift: 0.15,
     face: {family: 'Pricedown', src: '/fonts/pricedown-black.woff', weight: 900},
     card: {family: 'Pricedown', file: 'Pricedown-Black.ttf', weight: 900},
   },
@@ -207,6 +215,9 @@ export function postStyleCss(style: PostStyle | undefined): string {
       base.push(`--display-tracking: ${display.tracking}em`);
     }
     if (display.leading) base.push(`--display-leading: ${display.leading}`);
+    if (display.initialShift) {
+      base.push(`--display-initial-shift: ${display.initialShift}em`);
+    }
   }
   const body = postFont(style.fonts?.body);
   if (body) base.push(`--font-body: ${body.css}`);

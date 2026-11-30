@@ -2,6 +2,7 @@ import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import postCard from './src/remark/postCard';
+import dropCap from './src/remark/dropCap';
 import inlineMarkdownPlugin, {
   processBlogPosts,
 } from './src/plugins/inlineMarkdown';
@@ -78,7 +79,7 @@ const config: Config = {
           // lists the rest in two columns: keep the rest an even number.
           postsPerPage: 14,
           blogSidebarCount: 0,
-          beforeDefaultRemarkPlugins: [postCard],
+          beforeDefaultRemarkPlugins: [postCard, dropCap],
           // Strips inline markdown from titles and descriptions in metadata
           // (see src/plugins/inlineMarkdown.ts) and drops the date from the
           // permalinks (see src/plugins/undatedUrls.ts).
