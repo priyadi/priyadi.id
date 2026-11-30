@@ -156,3 +156,49 @@
     text-align: left;
   }
 }
+
+/* On paper: the article, without the table of contents (its links lead
+   nowhere and it has no page numbers), the tags, the edit link, the posts
+   either side and the comments. */
+@media print {
+  .page {
+    padding-block: 9mm 0;
+  }
+
+  .toc,
+  .footer,
+  .after {
+    display: none;
+  }
+
+  .header {
+    margin-bottom: 8mm;
+    break-inside: avoid;
+  }
+
+  .headline {
+    font-size: 27pt;
+  }
+
+  .dek {
+    font-size: 14pt;
+  }
+
+  .byline {
+    margin-top: 6mm;
+    padding-block: 3mm;
+    font-size: 9.5pt;
+  }
+
+  .avatar {
+    width: 9mm;
+    height: 9mm;
+  }
+
+  /* A painted headline in plain ink: browsers may leave out backgrounds,
+     and the paint with them. */
+  .headlineFill {
+    background-image: none;
+    color: var(--ifm-heading-color);
+  }
+}

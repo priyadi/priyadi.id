@@ -689,3 +689,35 @@
 .globeToggle:hover {
   border-color: #fff;
 }
+
+/* ---------------------------------------------------------------------------
+ * Print: the scenario bar stays where it is in the text (pinned to the window
+ * it would repeat on every page), and hover readouts are left out.
+ * ------------------------------------------------------------------------ */
+
+@media print {
+  .bar,
+  .barPinned {
+    position: static;
+    border-top: 1px solid var(--c-rule);
+    border-bottom-color: var(--c-rule);
+    break-inside: avoid;
+  }
+
+  .barInner {
+    padding-inline: 0;
+  }
+
+  .scenario span {
+    display: inline;
+  }
+
+  .tooltip,
+  .crosshair {
+    display: none;
+  }
+
+  .plot {
+    cursor: auto;
+  }
+}

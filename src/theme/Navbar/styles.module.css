@@ -126,3 +126,60 @@
     height: 2.75rem;
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * Print: the address of the page instead of the navigation
+ * ------------------------------------------------------------------------ */
+
+.address {
+  display: none;
+}
+
+@media print {
+  .masthead {
+    border-bottom: 0;
+  }
+
+  .horizon,
+  .inner {
+    display: none;
+  }
+
+  .address {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.55rem;
+    max-width: var(--w-print);
+    margin-inline: auto;
+    padding-block: 6mm 3.5mm;
+    border-bottom: 1px solid var(--c-ink);
+    color: var(--c-ink);
+    text-decoration: none;
+  }
+
+  .address img {
+    flex: none;
+    width: 8mm;
+    height: 8mm;
+  }
+
+  .address .wordmark {
+    height: 6.5mm;
+  }
+
+  /* Lighter than the wordmark and on its baseline, as on the social card.
+     The wordmark's box runs to its descenders, a fifth of its height. */
+  .path {
+    margin-left: -0.45rem;
+    align-self: flex-end;
+    padding-bottom: 1.05mm;
+    font-family: var(--font-sans);
+    font-size: 15pt;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--c-ink-soft);
+    overflow-wrap: anywhere;
+  }
+}

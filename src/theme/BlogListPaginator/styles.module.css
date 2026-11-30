@@ -15,3 +15,9 @@
 .older {
   margin-left: auto;
 }
+
+@media print {
+  .pager {
+    display: none;
+  }
+}

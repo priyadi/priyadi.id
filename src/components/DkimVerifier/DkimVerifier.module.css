@@ -379,3 +379,19 @@
     margin-bottom: 0.45rem;
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * Print: the verdict of a message checked before printing, without the file
+ * picker. Unused, the tool is left out: there is nothing to read in it.
+ * ------------------------------------------------------------------------ */
+
+@media print {
+  .verifier:not(:has(.verdict)),
+  .dropzone {
+    display: none;
+  }
+
+  .verifier {
+    break-inside: avoid;
+  }
+}

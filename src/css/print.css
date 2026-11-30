@@ -1,0 +1,238 @@
+/**
+ * priyadi.id: print.
+ *
+ * On paper a page is its text, its figures and its sources, set in ink on
+ * white, under a masthead that gives the address of the page (see
+ * src/theme/Navbar). Whatever only works on a screen is left out: links to
+ * other pages, buttons, sliders, things that float or pin to the window.
+ *
+ * The page switches to light mode while it prints
+ * (src/clientModules/printMode.ts). Rules for a single component sit with
+ * the component, in its own `@media print`.
+ */
+
+@page {
+  margin: 25mm 18mm 25mm;
+}
+
+@media print {
+  /* White paper, even for a post with a tinted paper of its own. */
+  html:root {
+    --c-paper: #ffffff !important;
+    --ifm-background-color: #ffffff !important;
+    --ifm-background-surface-color: #ffffff !important;
+    /* The page margins are the gutter. Masthead, text, figures and footer
+       share one column of about 80 characters, centred, so that they keep
+       clear of the edge of the paper even when printed without margins. */
+    --gutter: 0px;
+    --w-print: 150mm;
+
+    /* Charts draw their bars and keys as backgrounds: print them. */
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Should the page still be in dark mode (printed before its script ran),
+     the site's light palette, so that the ink is never pale. Mirrors :root
+     in custom.css. */
+  html[data-theme='dark']:root:root {
+    --c-surface: #f6f3f5;
+    --c-ink: #201a1f;
+    --c-ink-soft: #625a63;
+    --c-rule: #e2dce0;
+    --c-accent: #b3261a;
+    --ifm-color-primary: #b3261a;
+    --ifm-font-color-base: var(--c-ink);
+    --ifm-heading-color: var(--c-ink);
+  }
+
+  body {
+    background: #ffffff;
+    color: var(--c-ink);
+  }
+
+  /* No run-out before the footer, which would push it onto a page of its
+     own. */
+  .page {
+    padding-bottom: 0;
+  }
+
+  /* -------------------------------------------------------------------------
+   * Measure and type
+   * ---------------------------------------------------------------------- */
+
+  /* One column, as plain blocks rather than the grid of the screen: page
+     breaks between grid items ignore `break-after: avoid`, widows and
+     orphans, and headings end up alone at the foot of a page.
+
+     Charts, tables and tools stay in the column too: a chart drawn across
+     the whole sheet is mostly empty bars. Only an illustration (an image
+     marked #wide or #full) takes the width between the margins. */
+  .columns {
+    display: block;
+  }
+
+  html .columns > * {
+    max-width: var(--w-print);
+    margin-inline: auto;
+  }
+
+  html .columns > p:has(> img:is([src$='#wide'], [src$='#full'])) {
+    max-width: none;
+  }
+
+  .bleed-full > :is(.figure__title, .figure__caption, .figure__footer) {
+    padding-inline: 0;
+  }
+
+  .prose {
+    font-size: 11.5pt;
+    line-height: 1.5;
+    orphans: 3;
+    widows: 3;
+  }
+
+  .prose :is(table, .theme-admonition, details, .tabs-container),
+  .figure {
+    font-size: 9.5pt;
+  }
+
+  .prose :is(pre, .theme-code-block) {
+    font-size: 8.5pt;
+  }
+
+  /* A heading stays with what follows it; a figure, a table row, a picture
+     or a quotation is not cut in two. */
+  :is(h1, h2, h3, h4, h5, h6) {
+    break-after: avoid;
+    break-inside: avoid;
+  }
+
+  :is(h1, h2, h3, h4, h5, h6) + * {
+    break-before: avoid;
+  }
+
+  :is(.figure, figure, img, svg, tr, blockquote, .theme-admonition, iframe) {
+    break-inside: avoid;
+  }
+
+  /* Firefox splits a picture across two pages unless what holds it is kept
+     whole. */
+  p:has(> img) {
+    break-inside: avoid;
+  }
+
+  /* -------------------------------------------------------------------------
+   * Links: the text stays, and the address goes after it, since paper can't
+   * follow one. Not after a link within the page, a footnote mark or a link
+   * whose text is already its address.
+   * ---------------------------------------------------------------------- */
+
+  .prose a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .prose a:is([href^='http://'], [href^='https://'], [href^='/']):not(
+      [data-footnote-ref]
+    ):not(:is(h1, h2, h3, h4, h5, h6) a)::after {
+    content: ' (' attr(href) ')';
+    font-family: var(--font-sans);
+    font-size: 0.75em;
+    font-weight: 400;
+    color: var(--c-ink-soft);
+    overflow-wrap: anywhere;
+    word-break: break-all;
+  }
+
+  .prose a[href^='/']:not([data-footnote-ref]):not(
+      :is(h1, h2, h3, h4, h5, h6) a
+    )::after {
+    content: ' (priyadi.id' attr(href) ')';
+  }
+
+  /* The ↩ that leads from a footnote back to its mark. */
+  .prose [data-footnote-backref] {
+    display: none;
+  }
+
+  /* -------------------------------------------------------------------------
+   * Controls
+   * ---------------------------------------------------------------------- */
+
+  main :is(button, input[type='range'], input[type='file']) {
+    display: none !important;
+  }
+
+  /* An embedded player prints as an empty frame. */
+  .prose iframe {
+    display: none;
+  }
+
+  /* A choice that was made reads as text. */
+  main select {
+    appearance: none;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    color: inherit !important;
+    font-weight: 650 !important;
+  }
+
+  /* What is folded away on screen can't be unfolded on paper: everything
+     is open, without its arrow. */
+  main details::details-content {
+    content-visibility: visible;
+    display: block;
+  }
+
+  main details > :not(summary) {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  main details > summary {
+    cursor: auto;
+    padding-left: 0;
+  }
+
+  main details > summary::before {
+    display: none;
+  }
+
+  /* -------------------------------------------------------------------------
+   * Code: ink on a pale ground, in every mode, and lines wrap rather than
+   * run off the page.
+   * ---------------------------------------------------------------------- */
+
+  .prose .theme-code-block {
+    --prism-background-color: var(--c-surface) !important;
+    --prism-color: var(--c-ink) !important;
+    box-shadow: none;
+    border: 1px solid var(--c-rule);
+  }
+
+  .prose .prism-code {
+    background: var(--c-surface) !important;
+    color: var(--c-ink) !important;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .prose .prism-code :is(.token-line, .token) {
+    color: inherit !important;
+    background: none !important;
+  }
+
+  .prose .prism-code .token.comment {
+    color: var(--c-ink-soft) !important;
+    font-style: italic;
+  }
+
+  /* Note boxes keep their rule but not their fill. */
+  .theme-admonition {
+    --ifm-alert-background-color: transparent;
+    box-shadow: none;
+  }
+}

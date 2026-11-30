@@ -47,3 +47,20 @@
     padding-top: 1rem;
   }
 }
+
+/* On paper, the copyright line only. */
+@media print {
+  .footer {
+    border-top: 0;
+  }
+
+  .inner {
+    max-width: var(--w-print);
+    padding: 4mm 0 0;
+    border-top: 1px solid var(--c-rule);
+  }
+
+  .links {
+    display: none;
+  }
+}

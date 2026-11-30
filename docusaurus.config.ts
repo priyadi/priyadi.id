@@ -94,6 +94,7 @@ const config: Config = {
             require.resolve('@fontsource-variable/inter/wght-italic.css'),
             require.resolve('@fontsource-variable/jetbrains-mono/wght.css'),
             './src/css/custom.css',
+            './src/css/print.css',
           ],
         },
       } satisfies Preset.Options,
@@ -125,7 +126,10 @@ const config: Config = {
     },
   } satisfies Preset.ThemeConfig,
 
-  clientModules: [require.resolve('./src/clientModules/instantPageScroll.ts')],
+  clientModules: [
+    require.resolve('./src/clientModules/instantPageScroll.ts'),
+    require.resolve('./src/clientModules/printMode.ts'),
+  ],
 
   plugins: [
     require.resolve('docusaurus-lunr-search'),

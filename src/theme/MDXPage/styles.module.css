@@ -1,3 +1,9 @@
 .page {
   padding-block: clamp(2rem, 5vw, 3.5rem) 5rem;
 }
+
+@media print {
+  .page {
+    padding-block: 9mm 0;
+  }
+}
