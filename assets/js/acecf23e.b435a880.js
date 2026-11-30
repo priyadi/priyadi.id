@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkpriyadi_id=self.webpackChunkpriyadi_id||[]).push([["3220"],{1912(a){a.exports=JSON.parse('{"blogBasePath":"/","blogTitle":"Semua tulisan","authorsListPath":"/authors"}')}}]);
