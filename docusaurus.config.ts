@@ -39,9 +39,26 @@ const config: Config = {
   // Posts share the root with the site's pages (see src/plugins/undatedUrls).
   onDuplicateRoutes: 'throw',
 
+  // Opt in to the Docusaurus v4 defaults now: Rspack/SWC/Lightning CSS builds
+  // (needs @docusaurus/faster), CSS cascade layers (Infima sits in a layer, so
+  // our unlayered CSS wins), namespaced localStorage keys, and no legacy
+  // postBuild({head}).
+  future: {
+    v4: true,
+    faster: true,
+  },
+
   markdown: {
     hooks: {
       onBrokenMarkdownLinks: 'throw',
+    },
+    // v4 turns MDX 1 syntax off. Posts here and on the draft/* branches still
+    // use `<!-- truncate -->` and other HTML comments, `{#id}` heading IDs and
+    // `:::note Title` admonitions, so keep it on until they are migrated.
+    mdx1Compat: {
+      comments: true,
+      admonitions: true,
+      headingIds: true,
     },
   },
 
