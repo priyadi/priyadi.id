@@ -69,6 +69,11 @@ type Pilihan = {
 
 const SENDIRI = 'sendiri';
 
+/** A car as listed in its preset: name and price. */
+function namaMobil(mobil: {nama: string; harga: number}): string {
+  return `${mobil.nama} (${rupiahKata(mobil.harga)})`;
+}
+
 /** A list of presets. Shows "Isian sendiri" when the numbers match none. */
 function Preset({
   label,
@@ -553,7 +558,7 @@ export default function Kalkulator(): ReactNode {
   const mobilIce = MOBIL_ICE.map((mobil) => {
     const bbm = BBM.find((b) => b.id === mobil.bbm)!;
     return {
-      nama: mobil.nama,
+      nama: namaMobil(mobil),
       cocok:
         dekat(isian.kmL, mobil.kmL) &&
         isian.hargaIce === mobil.harga &&
@@ -562,7 +567,7 @@ export default function Kalkulator(): ReactNode {
     };
   });
   const mobilEv = MOBIL_EV.map((mobil) => ({
-    nama: mobil.nama,
+    nama: namaMobil(mobil),
     cocok:
       dekat(isian.kwh100, mobil.kwh100) &&
       dekat(isian.baterai, mobil.baterai) &&
@@ -1078,7 +1083,7 @@ export function FormulirSurya(): ReactNode {
           <Preset
             label="Mobil listrik"
             pilihan={MOBIL_EV.map((mobil) => ({
-              nama: mobil.nama,
+              nama: namaMobil(mobil),
               cocok:
                 dekat(isian.kwh100, mobil.kwh100) &&
                 dekat(isian.baterai, mobil.baterai) &&
@@ -1138,7 +1143,7 @@ export function FormulirSurya(): ReactNode {
             pilihan={MOBIL_ICE.map((mobil) => {
               const bbm = BBM.find((b) => b.id === mobil.bbm)!;
               return {
-                nama: mobil.nama,
+                nama: namaMobil(mobil),
                 cocok:
                   dekat(isian.kmL, mobil.kmL) &&
                   isian.hargaIce === mobil.harga &&

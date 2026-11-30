@@ -562,31 +562,32 @@ export type MobilEv = {
 };
 
 /**
- * Starting points, not measurements. Prices are on-the-road list prices from
- * late 2026, rounded. Consumption is for mixed driving: for combustion cars
- * the midpoint of Indonesian media tests in town and on the toll road,
- * rounded down; for electric cars a WLTP-like figure, since the published
- * eco-run tests come out far lower than daily use.
+ * Starting points, not measurements, listed by price. Prices are
+ * on-the-road list prices from late 2026, rounded. Consumption is for mixed
+ * driving: for combustion cars the midpoint of Indonesian media tests in
+ * town and on the toll road, rounded down; for electric cars a WLTP-like
+ * figure, since the published eco-run tests come out far lower than daily
+ * use.
  */
 export const MOBIL_ICE: readonly MobilIce[] = [
   {nama: 'Daihatsu Ayla 1.0 M', kmL: 18, harga: 141e6, bbm: 'pertalite'},
-  {nama: 'Daihatsu Sigra / Toyota Calya 1.2', kmL: 15, harga: 186e6, bbm: 'pertalite', bentuk: 'mpv'},
   {nama: 'Toyota Agya / Daihatsu Ayla 1.2', kmL: 17, harga: 182e6, bbm: 'pertalite'},
+  {nama: 'Daihatsu Sigra / Toyota Calya 1.2', kmL: 15, harga: 186e6, bbm: 'pertalite', bentuk: 'mpv'},
+  {nama: 'Daihatsu Gran Max Blind Van 1.5', kmL: 12, harga: 195e6, bbm: 'pertalite', bentuk: 'van'},
   {nama: 'Honda Brio Satya', kmL: 16, harga: 207e6, bbm: 'pertalite'},
-  {nama: 'Toyota Avanza 1.5', kmL: 13, harga: 282e6, bbm: 'pertalite', bentuk: 'mpv'},
-  {nama: 'Toyota Rush / Daihatsu Terios', kmL: 12, harga: 290e6, bbm: 'pertalite'},
   {nama: 'Daihatsu Rocky 1.0 turbo', kmL: 17, harga: 270e6, bbm: 'pertamax'},
+  {nama: 'Toyota Avanza 1.5', kmL: 13, harga: 282e6, bbm: 'pertalite', bentuk: 'mpv'},
   {nama: 'Honda WR-V', kmL: 15, harga: 285e6, bbm: 'pertamax'},
+  {nama: 'Toyota Rush / Daihatsu Terios', kmL: 12, harga: 290e6, bbm: 'pertalite'},
   {nama: 'Honda WR-V RS Honda Sensing', kmL: 15, harga: 324e6, bbm: 'pertamax'},
   {nama: 'Mitsubishi Xpander', kmL: 13, harga: 348e6, bbm: 'pertalite', bentuk: 'mpv'},
   {nama: 'Honda HR-V 1.5', kmL: 14, harga: 389e6, bbm: 'pertamax'},
   {nama: 'Toyota Kijang Innova Zenix 2.0', kmL: 13, harga: 438e6, bbm: 'pertamax', bentuk: 'mpv'},
-  {nama: 'Toyota Kijang Innova Zenix Hybrid', kmL: 17, harga: 475e6, bbm: 'pertamax', bentuk: 'mpv'},
   {nama: 'Toyota Kijang Innova 2.4 diesel', kmL: 13, harga: 439e6, bbm: 'biosolar', bentuk: 'mpv'},
+  {nama: 'Toyota Kijang Innova Zenix Hybrid', kmL: 17, harga: 475e6, bbm: 'pertamax', bentuk: 'mpv'},
   {nama: 'Toyota Fortuner 2.8 diesel', kmL: 10, harga: 647e6, bbm: 'dexlite'},
   {nama: 'Mitsubishi Pajero Sport diesel', kmL: 10, harga: 679e6, bbm: 'dexlite'},
   {nama: 'Toyota Alphard 2.5 XE', kmL: 9, harga: 1288e6, bbm: 'pertamax', bentuk: 'mpv'},
-  {nama: 'Daihatsu Gran Max Blind Van 1.5', kmL: 12, harga: 195e6, bbm: 'pertalite', bentuk: 'van'},
 ];
 
 export const MOBIL_EV: readonly MobilEv[] = [
@@ -594,25 +595,25 @@ export const MOBIL_EV: readonly MobilEv[] = [
   {nama: 'BYD Atto 1 Dynamic', kwh100: 13, baterai: 30.1, harga: 210e6},
   {nama: 'Wuling Air EV Lite 200', kwh100: 10.5, baterai: 17.3, harga: 214e6},
   {nama: 'VinFast VF 3, dengan baterai', kwh100: 11.5, baterai: 18.6, harga: 230e6},
-  {nama: 'BYD Atto 1 Premium', kwh100: 13.5, baterai: 38.9, harga: 245e6},
-  {nama: 'Wuling Air EV Lite 300', kwh100: 11, baterai: 26.7, harga: 251e6},
-  {nama: 'Chery Q Pure', kwh100: 13.5, baterai: 42.7, harga: 250e6},
-  {nama: 'Chery Q Rizz', kwh100: 13.5, baterai: 42.7, harga: 270e6},
   {nama: 'Geely EX2 Pro', kwh100: 12, baterai: 40.8, harga: 240e6},
+  {nama: 'BYD Atto 1 Premium', kwh100: 13.5, baterai: 38.9, harga: 245e6},
+  {nama: 'Chery Q Pure', kwh100: 13.5, baterai: 42.7, harga: 250e6},
+  {nama: 'Wuling Air EV Lite 300', kwh100: 11, baterai: 26.7, harga: 251e6},
+  {nama: 'Chery Q Rizz', kwh100: 13.5, baterai: 42.7, harga: 270e6},
   {nama: 'Geely EX2 Max', kwh100: 12, baterai: 40.8, harga: 270e6},
   {nama: 'Jaecoo J5 EV Standard', kwh100: 14.5, baterai: 60.9, harga: 280e6},
-  {nama: 'Jaecoo J5 EV Premium', kwh100: 14.5, baterai: 60.9, harga: 330e6},
   {nama: 'Wuling BinguoEV', kwh100: 12.5, baterai: 31.9, harga: 289e6},
+  {nama: 'Wuling Mitra EV Blind Van', kwh100: 16, baterai: 41.9, harga: 328e6, bentuk: 'van'},
+  {nama: 'Jaecoo J5 EV Premium', kwh100: 14.5, baterai: 60.9, harga: 330e6},
   {nama: 'BYD Dolphin', kwh100: 14, baterai: 44.9, harga: 369e6},
   {nama: 'BYD Atto 3', kwh100: 16, baterai: 49.9, harga: 415e6},
   {nama: 'Wuling Cloud EV', kwh100: 14.5, baterai: 50.6, harga: 415e6},
   {nama: 'BYD M6', kwh100: 15.5, baterai: 71.8, harga: 435e6, bentuk: 'mpv'},
   {nama: 'Chery J6', kwh100: 18, baterai: 65.7, harga: 560e6},
-  {nama: 'BYD Sealion 7', kwh100: 20, baterai: 82.6, harga: 879e6},
-  {nama: 'BYD Seal', kwh100: 17, baterai: 82.6, harga: 869e6, bentuk: 'sedan'},
   {nama: 'Hyundai Ioniq 5 Long Range', kwh100: 17, baterai: 72.6, harga: 851e6},
+  {nama: 'BYD Seal', kwh100: 17, baterai: 82.6, harga: 869e6, bentuk: 'sedan'},
+  {nama: 'BYD Sealion 7', kwh100: 20, baterai: 82.6, harga: 879e6},
   {nama: 'Danza D9', kwh100: 21, baterai: 115, harga: 1080e6, bentuk: 'mpv'},
-  {nama: 'Wuling Mitra EV Blind Van', kwh100: 16, baterai: 41.9, harga: 328e6, bentuk: 'van'},
 ];
 
 /* ---------------------------------------------------------------------------
