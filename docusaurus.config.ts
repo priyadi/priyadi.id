@@ -60,6 +60,11 @@ const config: Config = {
       admonitions: true,
       headingIds: true,
     },
+    // What screen readers hear around the footnotes, in Indonesian.
+    remarkRehypeOptions: {
+      footnoteLabel: 'Catatan kaki',
+      footnoteBackLabel: 'Kembali ke teks',
+    },
   },
 
   // Even if you don't use internationalization, you can use this field to set

@@ -1,0 +1,427 @@
+---
+title: Mobil Listrik atau Mobil BBM, Mana yang Lebih Murah & Ramah Lingkungan?
+description: Hitung sendiri biaya dan emisi CO₂ keduanya, dengan listrik, bahan bakar, dan tipe mobil pilihan Anda.
+authors: priyadi
+tags: [energi, lingkungan, interaktif]
+image: ./socialcard.png
+socialcard:
+  variant: figure
+  image: ./spbu-spklu.png
+  description: Hitung sendiri biaya & emisinya, dengan tipe mobil pilihan Anda.
+---
+
+> "Mobil listrik itu sama saja, cuma memindahkan asap dari knalpot ke cerobong
+PLTU."
+
+Kalimat semacam ini muncul di hampir setiap perdebatan tentang mobil listrik di
+Indonesia. Dan memang tidak sepenuhnya salah karena sebagian besar listrik di
+Indonesia memang berasal dari batu bara.
+
+Tetapi "sama saja" adalah klaim yang keliru. Hampir semua hal yang ada pada
+masalah ini adalah besaran yang dapat diukur, dan tidak bisa dinilai hanya dari
+'ada' atau 'tidak ada'-nya saja. Tulisan ini mencoba menghitung emisi dan biaya
+kedua jenis kendaraan, dan semua angkanya bisa Anda ganti dengan angka Anda
+sendiri.
+
+![Ilustrasi pompa BBM di bawah kanopi SPBU dan pengisi daya di bawah kanopi SPKLU, berdampingan; di cakrawala belakang pompa ada kilang minyak, dan di belakang pengisi daya ada cerobong PLTU dengan menara transmisi.](./spbu-spklu.png#wide)
+
+{/* truncate */}
+
+import {
+  CobaJarak,
+  CobaPajakListrik,
+  CobaPertamax,
+  CobaSpklu,
+  CobaSubsidi,
+  CobaSusutEv,
+  GambarBiaya,
+  GambarBiayaKumulatif,
+  GambarEmisi,
+  GambarEmisiKumulatif,
+  GambarListrik,
+  GambarOffset,
+  HasilAnda,
+  ImpasBiaya,
+  ImpasEmisi,
+  ImpasListrik,
+  Kalkulator,
+  RingkasanBiaya,
+  RingkasanEmisi,
+  RingkasanNabati,
+  RingkasanOffset,
+} from '@site/src/components/EmisiMobil';
+
+## Formulir Perbandingan {#pembanding}
+
+Angka awalnya membandingkan dua mobil kecil yang harganya berdekatan: Honda
+Brio Satya berbahan bakar Pertalite, dan BYD Atto 1 Dynamic yang diisi di rumah
+lewat *wall charger* 7.700 VA. Keduanya dipakai 15.000 km setahun selama
+sepuluh tahun.
+
+Daftar *Prasetel* di sudut formulir perbandingan memilih pasangan mobil lain yang
+sekelas, dari kelas entry (Daihatsu Ayla 1.0 dan Wuling Aira EV, yang termurah
+di jenisnya) sampai kelas mewah (Toyota Alphard dan Danza D9). Ada juga satu
+pasangan kendaraan niaga: *blind van* Daihatsu Gran Max dan Wuling Mitra EV,
+yang dianggap menempuh 30.000 km setahun. Memilih salah satunya juga
+mengembalikan semua angka lain ke awal. Mobil lain yang banyak dijual di
+Indonesia ada di daftar pilihan mobil, dan setiap angkanya bisa diisi bebas.
+
+<Wide>
+  <Kalkulator />
+</Wide>
+
+Semua grafik dan angka yang dicetak tebal di bawah ini mengikuti isian tersebut.
+Alamat URL halaman ini juga ikut berubah sesuai isian Anda, jadi perbandingan
+yang Anda buat dapat dibagikan sebagai tautan.
+
+## Biaya
+
+Biaya memiliki mobil terdiri atas dua bagian. Pengadaan adalah harga beli
+dikurangi harga jual kembalinya, yaitu nilai mobil yang hilang selama digunakan.
+Operasional adalah bahan bakar atau listrik, servis, pajak tahunan yang dibayar
+setiap kali memperpanjang STNK, dan asuransi.
+
+<RingkasanBiaya />
+
+<GambarBiaya />
+
+Polanya hampir selalu sama. Mobil listrik jauh lebih murah dijalankan:
+listriknya lebih murah per kilometer, servisnya lebih sedikit, dan di Jakarta,
+tempat sebagian besar mobil listrik terdaftar, PKB-nya masih dibebaskan,
+sehingga saat memperpanjang STNK pemiliknya hanya membayar SWDKLLJ Rp143.000,
+walaupun beberapa daerah lain sudah mulai memungut PKB-nya.[^pkb] Tetapi
+mobil listrik lebih mahal di pengadaan, bukan hanya karena harga belinya,
+melainkan terutama karena harga bekasnya jatuh lebih cepat. Pedagang mobil
+bekas menyebut mobil listrik kehilangan sekitar separuh harganya dalam tiga
+tahun.[^susut]
+
+<ImpasBiaya />
+
+<GambarBiayaKumulatif />
+
+Beberapa hal yang layak dicoba di formulir perbandingan:
+
+- **Ganti Pertalite dengan Pertamax, atau sebaliknya .** Pertalite dijual
+  Rp10.000 per liter karena subsidi yang besar dari negara; sedangkan Pertamax
+  harganya Rp15.950.[^bbm] <CobaPertamax />
+- **Hapus subsidinya.** Kelebihan kendaraan BBM selama ini adalah bahan bakarnya
+  lebih murah daripada harga sebenarnya karena disubsidi pemerintah. Harga
+  keekonomian Pertalite pada Oktober 2026 adalah Rp18.102 per liter; selisih
+  Rp8.102 dari harga jualnya ditanggung APBN.[^keekonomian] Pilihan bahan bakar
+  juga memuat harga di negara tetangga: bensin beroktan 95 sekitar Rp22.600 per
+  liter di Filipina, yang harganya dilepas ke pasar, Rp21.100 di Thailand, dan
+  Rp45.600 di Singapura, yang menerapkan pajak paling besar.[^tetangga]
+  <CobaSubsidi />
+- **Isi daya di SPKLU, bukan di rumah.** Hal ini penting bagi yang tinggal di
+  kosan atau apartemen, atau sering bepergian jauh dari rumah. Tarif SPKLU
+  Rp2.466 per kWh, dan *fast charging* menambah biaya layanan sampai Rp25.000
+  sekali isi.[^spklu] Listrik rumah Rp1.444,70 atau Rp1.699,53 per kWh,
+  bergantung pada dayanya.[^tarif] <CobaSpklu />
+- **Sesuaikan pajak listriknya.** Harga BBM di SPBU sudah termasuk pajak,
+  sedangkan tarif listrik belum. Tagihan listrik masih ditambah pajak penerangan
+  jalan (PPJ), yang besarnya ditentukan tiap daerah: di Jakarta 2,4 persen, di
+  Kota Tangerang 3 sampai 6 persen menurut dayanya, dan paling tinggi 10 persen.
+  Rumah berdaya di atas 6.600 VA juga dikenai PPN.[^ppn] Angka awalnya 18
+  persen.[^token] Angka di tempat Anda bisa berbeda, mengikuti PPJ daerahnya.
+  Untuk rumah berdaya 5.500 VA ke bawah, pilih harga listrik yang pajaknya 3
+  persen.
+  <CobaPajakListrik />
+- **Ubah penyusutan mobil listrik.** Ini asumsi yang paling tidak pasti dan
+  paling besar pengaruhnya. Pasar mobil listrik bekas di Indonesia masih muda,
+  dan harga mobil barunya terus turun. <CobaSusutEv />
+- **Ubah jarak tempuh.** Makin jauh mobil dipakai, makin besar keuntungan mobil
+  yang murah dijalankan. <CobaJarak />
+
+## Emisi
+
+Emisi sebuah mobil tidak hanya gas yang keluar dari knalpotnya. Ada emisi saat
+mobilnya diproduksi, saat bahan bakarnya ditambang, diolah, dan diangkut, dan
+untuk mobil listrik, saat listriknya dibangkitkan dan baterainya diproduksi.
+Hitungan ini memasukkan semuanya, dalam satuan CO₂e: jumlah karbon dioksida yang
+dilepaskan ditambah gas rumah kaca lain yang disetarakan dengannya.
+
+<RingkasanEmisi />
+
+<GambarEmisi />
+
+Dengan angka awal, mobil listrik menang, tetapi tidak jauh karena sumber listrik
+di Indonesia masih didominasi batu bara. Di Eropa, yang listriknya jauh lebih
+bersih, selisihnya bisa mencapai 73 persen.[^icct]
+
+## Utang karbon baterai
+
+Produksi baterai membutuhkan banyak energi, sehingga mobil listrik memulai
+hidupnya dengan emisi yang lebih besar daripada mobil BBM. Selisih tersebut dicicil
+sedikit demi sedikit setiap kali mobilnya digunakan.
+
+<ImpasEmisi />
+
+<GambarEmisiKumulatif />
+
+Inilah sebabnya lama pemakaian ikut menentukan. Mobil listrik yang jarang
+dipakai, atau yang baterainya jauh lebih besar daripada kebutuhan, membutuhkan
+waktu yang lebih lama untuk melunasi utangnya.
+
+## Harus seberapa bersih listriknya?
+
+Angka yang paling menentukan besar emisi pada kendaraan listrik adalah
+intensitas karbon listrik, yaitu berapa gram CO₂e yang dilepas untuk
+membangkitkan satu kWh. Rata-rata Indonesia pada 2024 adalah sekitar 680
+gram.[^ember] PLTU batu bara sekitar 820 gram, pembangkit gas 490 gram,
+sedangkan surya, air, angin, panas bumi, dan nuklir semuanya di bawah 50 gram.
+Semua angka sudah memperhitungkan pembuatan pembangkitnya.[^ipcc] Angkanya
+juga berbeda antardaerah: menurut pemerintah, 800 gram di
+Jawa–Madura–Bali,[^jamali] tetapi 1.670 gram di Kalimantan Barat.[^esdm]
+
+<ImpasListrik />
+
+<GambarListrik />
+
+Grafik ini juga menunjukkan sifat dari mobil BBM, yaitu garisnya akan selalu
+datar. Mobil BBM yang dibeli hari ini akan praktis sama kotornya sepuluh tahun
+lagi. Sedangkan mobil listrik akan membaik setiap kali jaringan listrik yang
+digunakannya membaik. Untuk melihat akibatnya, pilih "PLTS atap sendiri" pada
+harga listrik dan "PLTS atap" pada intensitas karbon di formulir perbandingan.
+Biaya pasang panelnya tidak ikut dihitung di sana.
+
+## Bahan bakar nabati
+
+Mobil bensin dan diesel memiliki cara untuk mengurangi emisi: mencampur bahan
+bakarnya dengan bahan bakar nabati. Sejak 1 Juli 2026, dengan masa peralihan
+tiga bulan, solar di Indonesia adalah B50, yaitu separuhnya biodiesel dari
+minyak sawit.[^b50] Untuk bensin, Pertamax Green 95 berisi 5 persen etanol (E5),
+dan campuran 10 persen dijadwalkan menyusul.[^e5]
+
+Karbon yang keluar dari knalpot saat bahan bakar nabati dibakar adalah karbon
+yang sudah ada di atmosfer yang diserap tanamannya saat tumbuh, sehingga
+dianggap netral dan tidak dianggap sebagai emisi. Yang dihitung adalah emisi
+untuk menanam, memupuk, mengolah, dan mengangkutnya. Menurut angka bawaan aturan
+energi terbarukan Uni Eropa, etanol tebu menyisakan sekitar 30 persen dari emisi
+bensin yang digantikannya, dan biodiesel sawit 55 sampai 81 persen, bergantung
+pada apakah gas metana dari kolam limbah pabriknya ditangkap.[^red]
+
+<RingkasanNabati />
+
+Ada dua hal yang perlu diingat. Pertama, bahan bakar nabati berisi lebih sedikit
+energi per liter, sehingga mobil menghabiskan lebih banyak liter untuk jarak
+yang sama. Rumus di halaman ini sudah memperhitungkannya; angka konsumsi yang
+diisikan dianggap berlaku untuk bahan bakar fosil murni.
+
+Kedua, angka-angka di atas tidak menghitung alih fungsi lahan. Bila kebun
+sawitnya menggantikan hutan atau lahan gambut, atau menggeser kebun pangan
+yang kemudian membuka hutan di tempat lain, karbon yang terlepas bisa jauh
+melebihi penghematannya. Satu kajian untuk Komisi Eropa menaksir emisi
+biodiesel sawit, dengan alih fungsi lahan, sekitar tiga kali emisi solar
+fosil.[^globiom] Pilih "Biodiesel sawit + alih fungsi lahan" pada isian emisi
+biodiesel di bagian *Asumsi lain* untuk melihat akibatnya.
+
+## Bila emisinya di-offset {#offset}
+
+Biaya dan emisi bisa digabung menjadi satu angka: anggap pemiliknya membayar
+agar setiap ton emisi mobilnya diimbangi di tempat lain, lalu masukkan ongkos
+itu ke biaya memilikinya. Kendaraan yang lebih kotor membayar lebih banyak.
+
+<RingkasanOffset />
+
+<GambarOffset />
+
+Hasilnya sangat bergantung pada harga per tonnya, dan rentangnya lebar. Di
+bursa karbon Indonesia, satu ton CO₂e rata-rata diperdagangkan sekitar
+Rp50.000.[^idxcarbon] Pajak karbon Singapura S$45, sekitar Rp640.000.[^sg]
+Izin emisi Uni Eropa sekitar €82, atau Rp1,65 juta.[^ets] Menghilangkan satu
+ton karbon dari udara secara permanen rata-rata US$340, lebih dari Rp6
+juta.[^cdr] Semuanya tersedia sebagai pilihan pada isian harga di atas
+grafik.
+
+Harga yang murah patut dicurigai. Offset murah umumnya berupa emisi yang
+dihindari di tempat lain, yang sulit dibuktikan dan tidak selalu bertahan.
+Dengan harga bursa karbon Indonesia, ongkos offset nyaris tidak mengubah
+perbandingan. Dengan harga penghilangan karbon permanen, ongkosnya bisa
+melebihi harga mobilnya.
+
+## Asal angka-angkanya
+
+**Bahan bakar.** Kandungan energi per liter (bensin 32 MJ, solar 36 MJ, etanol
+21 MJ, biodiesel 33 MJ) dan emisi bahan bakar fosil dari sumur sampai knalpot
+(94 gram CO₂e per MJ) diambil dari aturan energi terbarukan Uni Eropa,[^red]
+setara dengan 3,0 kg CO₂e per liter bensin dan 3,4 kg per liter solar. Sekitar
+empat perlimanya keluar dari knalpot; sisanya dari pengeboran, kilang, dan
+pengangkutan.
+
+**Listrik.** Konsumsi mobil listrik yang diisikan adalah yang tampil di dasbor.
+Di antara meteran dan baterai sekitar 10 persen hilang sebagai panas, dan di
+antara pembangkit dan meteran hilang lagi 8,5 persen, yaitu susut jaringan PLN
+pada 2024.[^susutpln] Kedua rugi tersebut menambah emisi; yang pertama juga
+menambah tagihan.
+
+**Pembuatan.** Membuat mobil tanpa baterainya dianggap melepas 7 ton CO₂e, sama
+untuk kedua mobil. Membuat baterai dianggap melepas 70 kg CO₂e untuk setiap kWh
+kapasitasnya; kajian ICCT memakai 52 sampai 80 kg, bergantung pada jenis baterai
+dan lokasi pembuatannya.[^icct]
+
+**Mobil.** Harga adalah harga *on the road* akhir 2026 yang dibulatkan. Konsumsi
+mobil bensin dan diesel diambil dari hasil uji media otomotif di dalam kota dan
+di jalan tol, dan sengaja dipasang sedikit di bawah titik tengahnya. Konsumsi
+mobil listrik adalah taksiran pemakaian campuran, lebih boros daripada angka
+brosur.
+
+**Biaya lain.** Servis dan perawatan dianggap Rp4 juta setahun untuk mobil
+bensin dan Rp1,5 juta untuk mobil listrik, termasuk ban dan penggantian suku
+cadang. Harga jual kembali dianggap turun 9 persen setahun untuk mobil BBM dan
+20 persen untuk mobil listrik.
+
+**Pajak.** Pajak tahunan di sini adalah yang dibayar setiap kali memperpanjang
+STNK: PKB, opsennya, dan SWDKLLJ. Di Jakarta, PKB mobil pertama 2 persen dari
+dasar pengenaannya,[^brio] tanpa opsen, karena Jakarta tidak terbagi menjadi
+kabupaten dan kota otonom. Provinsi lain memungut PKB paling tinggi 1,2 persen,
+misalnya 1,12 persen di Jawa Barat, lalu kabupaten atau kotanya menambahkan
+opsen sebesar 66 persen dari PKB tersebut.[^opsen] Jumlahnya 1,86 sampai 1,99
+persen, hampir sama dengan di Jakarta. Dasar pengenaannya lebih rendah daripada
+harga mobilnya: untuk Brio Satya E CVT Rp160,65 juta, dengan PKB di Jakarta
+Rp3,2 juta setahun.[^brio] Karena itu PKB dan opsen mobil BBM dianggap 1,5
+persen dari harganya, atau Rp3,1 juta untuk mobil seharga Rp207 juta.
+SWDKLLJ, iuran dana kecelakaan lalu lintas yang dikelola Jasa Raharja,
+Rp143.000 setahun untuk mobil pribadi, termasuk mobil listrik yang bebas
+PKB.[^pkb]
+
+**Asuransi.** Kedua mobil dianggap diasuransikan *all risk* selama lima tahun
+pertama, lazimnya selama masa kredit. Tarif preminya diatur OJK menurut nilai
+mobil dan wilayah pelatnya, dengan tabel yang sama untuk mobil listrik dan
+mobil BBM. Untuk pelat Jabodetabek, mobil seharga Rp200 juta sampai Rp400 juta
+dikenai 2,08 sampai 2,29 persen setahun, dan mobil yang lebih mahal dikenai
+tarif yang lebih rendah.[^seojk] Nilai pertanggungannya mengikuti harga pasar
+mobil setiap tahun, sehingga mobil listrik, yang harganya lebih cepat turun,
+juga lebih cepat turun nilai pertanggungannya. Mobil BBM dihitung dengan batas
+bawah tarifnya, dan mobil listrik dengan batas atasnya, sekitar 10 persen lebih
+tinggi. Perusahaan asuransi menyebut risiko mobil listrik lebih tinggi karena
+suku cadang dan perbaikannya lebih mahal, dan OJK menyebut premi mobil listrik
+di berbagai negara sekitar 20 persen lebih tinggi. OJK sendiri masih mengkaji
+tarif khusus untuknya.[^premiev]
+
+**Inflasi.** Semua biaya dinyatakan dalam rupiah hari ini, dan harga bahan
+bakar, listrik, servis, serta pajak dianggap naik seirama dengan inflasi,
+sehingga nilainya tetap. Pengecualian terdapat pada harga jual kembali: uang
+hasil penjualan mobil baru diterima bertahun-tahun lagi, saat nilainya sudah
+turun. Karena itu harga jualnya dinilai ulang dengan inflasi 3 persen setahun.
+Bila menurut Anda harga bahan bakar atau listrik akan naik lebih cepat daripada
+inflasi, misalnya karena subsidinya dikurangi, isikan kenaikannya di bagian
+*Asumsi lain*.
+
+## Yang tidak dihitung
+
+- **Polusi udara setempat.** Knalpot melepas polutan dan partikel halus di
+  tengah kota, di tempat Anda bernapas. Cerobong pembangkit melepasnya di tempat
+  yang jauh dari Anda. Ini soal kesehatan, bukan iklim, dan tidak tecermin dalam
+  angka CO₂e.
+- **Penggantian baterai.** Garansi baterai umumnya delapan tahun. Hitungan ini
+  menganggap baterai bertahan selama mobilnya digunakan; risikonya dianggap
+  sudah tecermin dalam harga bekas yang jatuh lebih cepat.
+- **Bunga dan *time value of money*.** Mobil dianggap dibeli tunai. Inflasi
+  sudah dihitung, tetapi tidak ada bunga: uang yang dihemat sepuluh tahun lagi
+  dihargai sama dengan uang yang dikeluarkan hari ini. Kredit, atau bunga
+  deposito yang hilang, akan memberatkan mobil yang lebih mahal.
+- **Parkir dan tol.** Keduanya sama untuk kedua mobil.
+- **Daur ulang di akhir masa pakai**, serta emisi pembuatan pengisi daya dan
+  SPBU.
+- **Jaringan listrik yang membaik.** Intensitas karbon listrik dianggap konstan
+  selama kendaraan digunakan.
+- **Subsidi dan kompensasi.** Biaya di sini adalah biaya bagi pemilik mobil,
+  bukan bagi negara.
+- **Bebas ganjil genap.** Di Jakarta, mobil listrik boleh melintas di ruas
+  ganjil genap pada tanggal berapa pun.[^gage] Bagi yang setiap hari melewati
+  ruas itu, nilainya bisa setara dengan mobil kedua atau ongkos taksi pada hari
+  yang salah, tetapi tidak ada angka yang berlaku untuk semua orang.
+- **Pajak progresif.** Mobil kedua dan seterusnya atas nama yang sama dikenai
+  tarif PKB yang lebih tinggi. Mobil listrik yang PKB-nya nol tidak
+  terkena, di urutan ke berapa pun.[^progresif] Hitungan ini menganggap kedua
+  mobil sebagai mobil pertama.
+- **Diskon listrik malam hari.** Pelanggan *home charging* PLN mendapat diskon
+  tarif 30 persen untuk pengisian pukul 22.00 sampai 05.00, dalam program yang
+  berlaku sampai akhir 2026.[^malam] Untuk memasukkannya, turunkan harga listrik
+  di formulir perbandingan.
+- **Biaya memasang pengisi daya di rumah.** *Wall charger* dan tambah daya
+  listriknya menghabiskan belasan juta rupiah di luar harga mobil, kecuali bila
+  sudah termasuk dalam paket pembelian.[^malam]
+- **Waktu dan kepraktisan.** Mobil listrik yang diisi di rumah tidak perlu
+  mampir ke SPBU, dan mobilnya senyap. Sebaliknya, perjalanan jauh menuntut
+  berhenti lebih lama untuk mengisi daya, dan SPKLU belum ada di semua tempat.
+
+Semua kemudahan dari pemerintah di atas adalah kebijakan, bukan sifat
+mobilnya. Pembebasan pajak dan ganjil genap sudah beberapa kali ditinjau, dan
+bisa dicabut sebelum mobilnya dijual.
+
+## Kesimpulan
+
+Mobil listrik di Indonesia tidak "sama saja" dengan mobil BBM. Dengan listrik
+rata-rata Indonesia, mobil listrik kecil melepas emisi hampir 30 persen lebih
+rendah daripada mobil BBM sekelasnya. Tapi itu adalah nilai rata-rata, jika anda
+tinggal di daerah yang emisi listriknya tinggi, maka mobil listrik lebih kotor
+daripada mobil BBM. Walaupun demikian, keunggulan mobil listrik akan melebar
+seiring jaringan listrik yang membaik.
+
+Untuk biaya, mobil listrik lebih murah dioperasikan tetapi mahal dimiliki. Yang
+menempuh jarak jauh setiap tahun dan memakai mobilnya sampai tua akan
+diuntungkan. Yang berganti mobil setiap tiga tahun akan menanggung penyusutan
+terbesar dari harganya.
+
+<HasilAnda />
+
+[^icct]: [Life-cycle greenhouse gas emissions from passenger cars in the European Union](https://theicct.org/publication/electric-cars-life-cycle-analysis-emissions-europe-jul25/), ICCT, 2025.
+
+[^ember]: [Lifecycle carbon intensity of electricity](https://ourworldindata.org/grapher/carbon-intensity-electricity?country=~IDN), Our World in Data, dari data Ember. Angka ini juga angka daur hidup: emisi hulu bahan bakar dan pembuatan pembangkitnya ikut dihitung.
+
+[^ipcc]: [Annex III: Technology-specific cost and performance parameters](https://www.ipcc.ch/site/assets/uploads/2018/02/ipcc_wg3_ar5_annex-iii.pdf), IPCC AR5 WG3, 2014, Tabel A.III.2. Angka median emisi daur hidup.
+
+[^jamali]: Kajian daur hidup atas jaringan ini menghasilkan angka yang lebih tinggi, sekitar 970 gram CO₂e per kWh yang dibangkitkan, dan juga tersedia sebagai pilihan di formulir perbandingan. Sumbernya Nugroho dkk., [Life cycle inventories and life cycle assessment for an electricity grid network: case study of the Jamali grid, Indonesia](https://doi.org/10.1007/s11367-022-02082-5), *The International Journal of Life Cycle Assessment* 27, 2022, hlm. 1081–1091, dengan data tahun 2018. Hasilnya 1,06 kg CO₂e per kWh yang disalurkan di jaringan distribusi. Angka per kWh yang dibangkitkan dihitung dengan susut transmisi dan distribusi dari kajian yang sama, yaitu 8,6 persen. PLTU subkritis, jenis yang kurang efisien, menghasilkan 58,8 persen listrik dan 70,5 persen CO₂ jaringan ini. Angka ini jauh di atas rata-rata nasional dari Ember, tetapi keduanya tidak bisa dibandingkan langsung. Tahun dan wilayahnya berbeda, begitu pula cara hitungnya: kajian ini memakai data pemakaian bahan bakar pembangkit yang sebenarnya, sedangkan Ember memakai angka acuan untuk tiap jenis pembangkit, yang menurut Ember sendiri tidak menangkap borosnya pembangkit tua. Faktor emisi batu bara Ember disusun per negara dari angka daur hidup UNECE untuk pembangkit tahun 2020 dan bauran teknologi PLTU di negara tersebut ([Methodology](https://files.ember-energy.org/public-downloads/ember_electricity_data_methodology.pdf), Ember, versi 1.6, bagian *Emissions*). Angka yang sebenarnya untuk Indonesia hari ini mungkin berada di antara keduanya.
+
+[^esdm]: Faktor *operating margin* dari [Keputusan Menteri ESDM Nomor 163.K/HK.02/MEM.S/2021](https://jdih.esdm.go.id/common/dokumen-external/Kepmen%20ESDM%20No.%20163.K_HK.02-MEM.S-2021.pdf), dengan data tahun 2019, untuk jaringan Jamali dan Khatulistiwa. Jaringan lain di pulau besar: Sumatera 770 gram, Sulawesi Selatan dan Barat (Sulselbar) 730 gram, Kalimantan Timur (Mahakam) 1.120 gram, dan Barito 1.200 gram, yang dicantumkan di Kalimantan Tengah. Semuanya bisa dipilih pada isian intensitas karbon di formulir perbandingan. Angka ini bukan rata-rata jaringan. Menurut pedoman UNFCCC yang istilahnya dipakai keputusan ini, *operating margin* mewakili pembangkit yang produksinya ikut berubah bila pasokan atau permintaan listrik berubah, dan dalam cara hitung dasarnya PLTA, panas bumi, surya, angin, dan nuklir tidak dimasukkan ([TOOL07](https://cdm.unfccc.int/methodologies/PAmethodologies/tools/am-tool-07-v7.0.pdf), versi 7.0, paragraf 2, 10(j), dan 46). Keputusan ESDM tidak menyebut cara hitung mana yang dipakai. Untuk beban baru seperti mobil listrik, angka semacam ini bisa dibilang lebih tepat daripada rata-rata. Sebaliknya, angka ini hanya menghitung CO₂ dari pembakaran bahan bakar di pembangkit, tanpa tambang dan pembuatan pembangkitnya ([Pedoman Inventarisasi GRK Sub Bidang Ketenagalistrikan](https://apple-gatrik.esdm.go.id/public/pdf/Pedoman_Penghitungan_dan_Inventarisasi_GRK_Sub_Bidang_Ketenagalistrikan%20_Revisi_Jan_2019.pdf), Ditjen Ketenagalistrikan, revisi Januari 2019, bagian 3.2). Listriknya dihitung saat keluar dari pembangkit (TOOL07 paragraf 48), sebelum susut jaringan, sama seperti angka lain di halaman ini.
+
+[^b50]: [Kebijakan Biodiesel B50 Berlaku 1 Juli 2026](https://www.fortuneidn.com/news/berlaku-1-juli-b50-transisi-3-bulan-dan-wajib-penuhi-24-standar-mutu-00-my5jv-y4qkvb), Fortune Indonesia.
+
+[^e5]: [Biodiesel B50 Sudah Jalan, Bioetanol Belum Mandatori di Indonesia](https://www.cnnindonesia.com/otomotif/20260707140140-579-1377874/biodiesel-b50-sudah-jalan-bioetanol-belum-mandatori-di-indonesia), CNN Indonesia.
+
+[^red]: [Directive (EU) 2018/2001](https://eur-lex.europa.eu/eli/dir/2018/2001/oj), Annex III (kandungan energi) dan Annex V (emisi gas rumah kaca bahan bakar nabati dan pembanding fosilnya).
+
+[^globiom]: [Biodiesel 80% worse for climate than fossil diesel](https://www.transportenvironment.org/articles/biodiesel-80-worse-climate-fossil-diesel), Transport & Environment, 2016, merangkum kajian GLOBIOM untuk Komisi Eropa.
+
+[^pkb]: [Kendaraan Listrik di Jakarta Tetap Bebas Pajak, Ini Rinciannya](https://pajakku.com/artikel/kendaraan-listrik-di-jakarta-tetap-bebas-pajak-ini-rinciannya), Pajakku, Mei 2026. Sejak April 2026 pembebasan ini bergantung pada kebijakan tiap daerah. Pada Juli 2026 [Pemprov DKI menyiapkan pungutan bertahap menurut harga mobil](https://www.suara.com/bisnis/2026/07/23/144820/jakarta-siap-pungut-pajak-mobil-listrik-tahun-ini-kendaraan-mewah-kena-hingga-75-pkb), sampai 75 persen dari tarif normal untuk mobil mahal, dan [Banten memungut 25 persen dari tarif normal sejak Mei 2026](https://banten.idntimes.com/news/banten/mulai-mei-pajak-kendaraan-listrik-di-banten-tak-lagi-nol-persen-c1c2-01-4wb6z-7x33bv). SWDKLLJ mobil pribadi, termasuk mobil listrik, Rp140.000 ditambah biaya administrasi Rp3.000.
+
+[^susut]: [Risiko Beli Mobil Listrik di RI: Dipakai 3 Tahun, Harga Turun 50%](https://oto.detik.com/mobil-listrik/d-8388597/risiko-beli-mobil-listrik-di-ri-dipakai-3-tahun-harga-turun-50), detikOto.
+
+[^bbm]: [Daftar Harga BBM Terbaru 18 November 2026](https://ekonomi.bisnis.com/read/20261118/44/2022319/daftar-harga-bbm-terbaru-18-november-2026-mana-paling-murah), Bisnis.com. Harga Jabodetabek.
+
+[^keekonomian]: [Harga Keekonomian Pertalite Rp18.102](https://www.receh.in/2026/11/harga-keekonomian-pertalite-rp18102.html), Receh.in, mengutip paparan APBN KiTa 13 November 2026. Pada Juni 2026 [Pertamina menyebut Rp18.040](https://finance.detik.com/energi/d-8534322/pertamina-buka-suara-soal-harga-asli-pertalite-rp-18-040-liter).
+
+[^tetangga]: Harga eceran 16 November 2026 dari [GlobalPetrolPrices](https://www.globalpetrolprices.com/gasoline_prices/), dengan kurs Rp18.250 per dolar AS. Untuk Thailand dipakai harga Gasohol 95, yang paling banyak dibeli di sana.
+
+[^idxcarbon]: Rata-rata seluruh perdagangan sejak bursa dibuka, dari volume dan nilai di [IDXCarbon](https://idxcarbon.co.id/). Rata-rata Januari–Juli 2026 lebih rendah, sekitar Rp42.000.
+
+[^sg]: [Carbon Tax](https://www.nccs.gov.sg/singapores-climate-action/mitigation-efforts/carbontax/), National Climate Change Secretariat Singapura. Berlaku untuk 2026 dan 2027.
+
+[^ets]: [EU Carbon Permits](https://tradingeconomics.com/commodity/carbon), Trading Economics, 19 November 2026.
+
+[^cdr]: [CDR.fyi](https://www.cdr.fyi/), harga rata-rata pasar penghilangan karbon tahan lama.
+
+[^gage]: [Mobil Listrik di Jakarta Tetap Bebas Jeratan Ganjil Genap](https://www.cnnindonesia.com/otomotif/20260506095001-603-1355591/mobil-listrik-di-jakarta-tetap-bebas-jeratan-ganjil-genap), CNN Indonesia, Mei 2026.
+
+[^progresif]: [78% Pemilik EV Punya Mobil Lebih dari Satu, tapi Pajak Progresif Rp 0](https://oto.detik.com/mobil-listrik/d-8586728/78-pemilik-ev-punya-mobil-lebih-dari-satu-tapi-pajak-progresif-rp-0), detikOto, Juli 2026. Pemprov DKI menyatakan pembebasan ini sedang ditinjau.
+
+[^malam]: [Pelanggan Home Charging PLN Tembus 92 Ribu](https://infobanknews.com/pelanggan-home-charging-pln-tembus-92-ribu-adopsi-kendaraan-listrik-kian-melesat), Infobank News. Paket pemasangan *home charging* disebut mulai Rp11,7 juta.
+
+[^spklu]: [Pemerintah Resmi Terbitkan Tarif dan Biaya Layanan Pengisian Listrik pada SPKLU](https://www.metrotvnews.com/read/bJECnmmX-pemerintah-resmi-terbitkan-tarif-dan-biaya-layanan-pengisian-listrik-pada-spklu), Metro TV News.
+
+[^tarif]: [Tarif Listrik PLN November 2026](https://money.kompas.com/read/2026/11/02/083952426/tarif-listrik-pln-november-2026-cek-daftar-lengkap-semua-golongan), Kompas.com.
+
+[^ppn]: [DJP Tegaskan Pelanggan Listrik 3.500–6.600 VA Tetap Bebas PPN](https://news.ddtc.co.id/berita/nasional/1808050/batal-djp-tegaskan-pelanggan-listrik-3500-6600-va-tetap-bebas-ppn), DDTC News. Tarif PPJ Jakarta dari [simulasi Kompas TV](https://www.kompas.tv/info-publik/680238/tarif-listrik-pln-resmi-berlaku-13-19-juli-2026-ini-rinciannya-dan-simulasi-token).
+
+[^token]: Dari pembelian token yang sebenarnya untuk *wall charger* 7.700 VA di Depok: token Rp500.000 menjadi 249,4 kWh, atau sekitar Rp2.005 per kWh, 18 persen di atas tarif Rp1.699,53.
+
+[^seojk]: [Surat Edaran OJK Nomor 6/SEOJK.05/2017](https://ojk.go.id/id/kanal/iknb/regulasi/asuransi/surat-edaran-ojk/Pages/Surat-Edaran-Otoritas-Jasa-Keuangan-Nomor-6-SEOJK.05-2017.aspx), Lampiran IV Tabel IV.A: kendaraan non bus dan non truk, *comprehensive*, wilayah II. Mobil yang berumur lebih dari lima tahun dikenai tambahan premi paling sedikit 5 persen. Rincian tabelnya dari [Cermati](https://www.cermati.com/artikel/cara-hitung-tarif-premi-asuransi-mobil-sesuai-ojk).
+
+[^premiev]: [OJK Hitung Premi Asuransi Kendaraan Listrik, Bisa 20 Persen Lebih Mahal](https://www.liputan6.com/bisnis/read/8256082/ojk-hitung-premi-asuransi-kendaraan-listrik-bisa-20-persen-lebih-mahal), Liputan6, Juli 2026; [Kenapa Asuransi Mobil Listrik Lebih Mahal?](https://oto.detik.com/mobil-listrik/d-8659360/kenapa-asuransi-mobil-listrik-lebih-mahal), detikOto, September 2026.
+
+[^brio]: [Pajak Honda Brio Satya Tahun 2026](https://oto.detik.com/mobil/d-8485935/pajak-honda-brio-satya-tahun-2026), detikOto, Mei 2026. Dihitung dengan tarif PKB Jakarta 2 persen, ditambah SWDKLLJ Rp143.000.
+
+[^opsen]: [Opsen Pajak Kendaraan Tidak Berlaku di Jakarta, Ternyata Ini Sebabnya](https://news.ddtc.co.id/berita/daerah/1807774/opsen-pajak-kendaraan-tidak-berlaku-di-jakarta-ternyata-ini-sebabnya) dan [Berlaku Mulai 5 Januari 2025, Begini Penghitungan Opsen Pajak](https://news.ddtc.co.id/berita/nasional/1807830/berlaku-mulai-5-januari-2025-begini-penghitungan-opsen-pajak), DDTCNews, Desember 2024. Tarif Jawa Barat menurut Perda Jawa Barat Nomor 9 Tahun 2023, dari [Tarif Pajak Kendaraan dan Opsen 2026](https://oto.detik.com/berita/d-8295521/tarif-pajak-kendaraan-dan-opsen-2026), detikOto, Januari 2026.
+
+[^susutpln]: [Transformasi PLN dalam mengelola ekosistem kelistrikan nasional](https://govinsider.asia/indo-id/article/transformasi-pln-dalam-mengelola-ekosistem-kelistrikan-nasional), GovInsider.

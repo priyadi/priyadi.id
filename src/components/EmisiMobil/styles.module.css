@@ -1,0 +1,1149 @@
+/*
+ * Two colours with one meaning each, in every chart of the article: the
+ * combustion car and the electric car. Checked for colour-vision separation
+ * and contrast against the site's light and dark paper.
+ */
+:global(:root) {
+  --c-ice: #c4441f;
+  --c-ev: #2a78d6;
+}
+
+:global(html[data-theme='dark']) {
+  --c-ice: #d9603a;
+  --c-ev: #3987e5;
+}
+
+.ice {
+  background: var(--c-ice);
+}
+
+.ev {
+  background: var(--c-ev);
+}
+
+/* ---------------------------------------------------------------------------
+ * Calculator: a tool frame between two ink rules
+ * ------------------------------------------------------------------------ */
+
+.kalkulator {
+  padding-block: 1.1rem 1.25rem;
+  border-block: 1px solid var(--c-ink);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  scroll-margin-top: 1rem;
+}
+
+/* A single field of the calculator set into the article. */
+.sisip {
+  max-width: 26rem;
+  margin-bottom: 1.25rem;
+  padding-block: 0;
+  border-block: 0;
+}
+
+/* A row of them, under a figure. */
+.sisip.baris {
+  max-width: none;
+  margin: 0.9rem 0 0.5rem;
+}
+
+.kalkulator select,
+.kalkulator input[type='text'] {
+  min-width: 0;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--c-rule);
+  border-radius: 2px;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font: inherit;
+}
+
+.kalkulator select:hover,
+.kalkulator input[type='text']:hover,
+.kalkulator input[type='text']:focus {
+  border-color: var(--c-ink);
+}
+
+.kalkulator button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.kepala {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas:
+    'judul pilih tombol'
+    'catatan catatan catatan';
+  align-items: center;
+  gap: 0.4rem 0.5rem;
+}
+
+.judul {
+  grid-area: judul;
+  margin: 0 1rem 0 0;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+/* The pairs of cars to start from, and the way back to them. */
+.kelas {
+  grid-area: pilih;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  font-size: 0.875rem;
+  color: var(--c-ink-soft);
+}
+
+.kelas > span {
+  white-space: nowrap;
+}
+
+.kelas .preset {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 0;
+}
+
+/* One slot for "Kembalikan" and "Urungkan": as wide for either. */
+.reset {
+  grid-area: tombol;
+  min-width: 6.5rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--c-rule);
+  border-radius: 2px;
+  background: none;
+  color: var(--c-ink);
+  font-size: 0.875rem;
+}
+
+.reset:hover:not(:disabled) {
+  border-color: var(--c-ink);
+}
+
+.reset:disabled {
+  color: var(--c-ink-soft);
+  cursor: default;
+}
+
+.kelasCatatan {
+  grid-area: catatan;
+  justify-self: end;
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--c-ink-soft);
+}
+
+/* Stacked: the list at full width, the way back beside what it undoes. */
+@media (max-width: 47.999rem) {
+  .kepala {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'judul judul'
+      'pilih pilih'
+      'tombol catatan';
+    gap: 0.5rem 0.75rem;
+  }
+
+  .judul {
+    margin-right: 0;
+  }
+
+  .kelasCatatan {
+    justify-self: start;
+  }
+}
+
+/*
+ * The answers. Once the calculator's head has scrolled away they are held
+ * at the top of the window, with an ink rule beneath, until the article
+ * ends: the effect of any change stays in view. The slot keeps their place.
+ */
+.hasilSlot {
+  margin-top: 0.9rem;
+}
+
+.hasil {
+  background: var(--c-paper);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.hasilSemat {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  border-bottom: 1px solid var(--c-ink);
+}
+
+.hasilDalam {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 1.5rem;
+  padding-block: 0.6rem;
+}
+
+.hasilSemat .hasilDalam {
+  max-width: calc(var(--w-wide) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/*
+ * Always one measure under the other, whatever the room: the bar keeps one
+ * height, and the cars' figures line up in columns.
+ */
+.hasilIsi {
+  display: grid;
+  grid-template-columns: auto auto auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.2rem 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.hasilKepala {
+  display: none;
+  margin: 0;
+}
+
+.hasilBaris {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: baseline;
+  margin: 0;
+}
+
+@supports not (grid-template-columns: subgrid) {
+  .hasilIsi {
+    display: block;
+  }
+
+  .hasilBaris {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .hasilLabel {
+    flex: none;
+    width: 6.25rem;
+  }
+}
+
+.hasilLabel {
+  color: var(--c-ink-soft);
+}
+
+.hasilNilai {
+  white-space: nowrap;
+}
+
+.hasil b,
+.cobaHasil b {
+  font-weight: 650;
+}
+
+.hasil em {
+  font-style: normal;
+  color: var(--c-ink-soft);
+}
+
+.hasilTaut {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hasil i,
+.cobaHasil i,
+.sisiJudul i,
+.legend i,
+.key {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.4rem;
+  border-radius: 2px;
+  vertical-align: -0.08em;
+}
+
+/*
+ * On a narrow screen the answers are a small table: the cars named once
+ * above their columns, a row for each measure, the verdict at its end. The
+ * phone breakpoint is about where the rows, names and all, stop fitting
+ * beside the link.
+ */
+@media (max-width: 40rem) {
+  .hasil {
+    font-size: 0.8125rem;
+  }
+
+  .hasilDalam {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hasilIsi {
+    gap: 0.15rem 0.9rem;
+  }
+
+  .hasilKepala {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+  }
+
+  .hasilKepala > span:first-child {
+    grid-column: 2;
+  }
+
+  .hasilKepala > span {
+    white-space: nowrap;
+  }
+
+  .hasilBaris i {
+    display: none;
+  }
+
+  /* Still read out, row by row. */
+  .hasilNama {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Beside the cars' names, in the corner the table leaves empty. */
+  .hasilTaut {
+    position: absolute;
+    top: 0.6rem;
+    right: var(--gutter);
+  }
+
+  @supports not (grid-template-columns: subgrid) {
+    .hasilIsi {
+      display: block;
+    }
+
+    .hasilKepala,
+    .hasilBaris {
+      display: grid;
+      grid-template-columns: 5rem 4.25rem 4.25rem minmax(0, 1fr);
+      gap: 0.15rem 0.9rem;
+    }
+
+    .hasilLabel {
+      width: auto;
+    }
+  }
+}
+
+.kolom {
+  display: grid;
+}
+
+/* One car: a block for the car itself and a block for what it runs on. */
+.sisi {
+  display: grid;
+  min-width: 0;
+}
+
+.blok {
+  display: grid;
+  align-content: start;
+  gap: 1.1rem;
+  min-width: 0;
+  padding-top: 1.25rem;
+}
+
+.blok + .blok {
+  padding-top: 1.75rem;
+}
+
+.sisiJudul {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
+/* Side by side, the blocks of both cars share two rows, so that the cars
+ * line up across and so does what they run on. */
+@media (min-width: 48rem) {
+  .kolom {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sisi {
+    display: contents;
+  }
+
+  .sisi > .blok:first-child {
+    grid-row: 1;
+  }
+
+  .sisi > .blok:last-child {
+    grid-row: 2;
+  }
+
+  .sisi:first-child > .blok {
+    grid-column: 1;
+    padding-right: 2.5rem;
+  }
+
+  .sisi:last-child > .blok {
+    grid-column: 2;
+    padding-left: 2.5rem;
+    border-left: 2px solid var(--c-ink);
+  }
+}
+
+/* Distance and years count for both cars: a full-width rule closes them off
+ * above the two columns, and the rule between the columns meets it. */
+.pemakaian {
+  margin-top: 1.25rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid var(--c-ink);
+}
+
+.baris {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.1rem 2.5rem;
+  align-items: start;
+}
+
+.field {
+  min-width: 0;
+}
+
+.field label,
+.fieldLabel {
+  display: block;
+  font-weight: 600;
+}
+
+.fieldHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+}
+
+.preset {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+}
+
+.angka {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.3rem;
+}
+
+.angka span {
+  flex: none;
+  color: var(--c-ink-soft);
+  font-size: 0.875rem;
+}
+
+.angka input {
+  flex: 1 1 6rem;
+  width: 6rem;
+  max-width: 13rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  margin: 0.3rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--c-ink-soft);
+}
+
+/* In place of the note, when what was typed could not be taken as is. */
+.teguran {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  color: var(--c-ink);
+}
+
+.teguranTanda {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.08rem;
+}
+
+.seg {
+  display: inline-flex;
+}
+
+.seg button {
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--c-rule);
+  background: none;
+  color: var(--c-ink-soft);
+  font-size: 0.8125rem;
+}
+
+.seg button:first-child {
+  border-radius: 2px 0 0 2px;
+}
+
+.seg button + button {
+  margin-left: -1px;
+}
+
+.seg button:last-child {
+  border-radius: 0 2px 2px 0;
+}
+
+.seg button:hover {
+  color: var(--c-ink);
+}
+
+.seg button[aria-pressed='true'] {
+  position: relative;
+  border-color: var(--c-ink);
+  color: var(--c-ink);
+  font-weight: 650;
+}
+
+/* The other assumptions count for both cars, as the use above does: a heavy
+ * rule across, which the rule between the columns comes down to. */
+.lain {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--c-ink);
+}
+
+@media (min-width: 48rem) {
+  .lain {
+    margin-top: 0;
+  }
+
+  .sisi > .blok:last-child {
+    padding-bottom: 1.25rem;
+  }
+}
+
+/* The remaining assumptions, in titled groups. */
+.lainIsi {
+  display: grid;
+  gap: 1.75rem;
+  padding-top: 0.5rem;
+}
+
+/* ---------------------------------------------------------------------------
+ * Slider beside a chart
+ * ------------------------------------------------------------------------ */
+
+.slider {
+  max-width: 26rem;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.sliderHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 0.75rem;
+}
+
+.sliderHead output {
+  margin-left: auto;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.slider input {
+  display: block;
+  width: 100%;
+  height: 1.5rem;
+  margin: 0.15rem 0 0;
+  accent-color: var(--c-ink);
+}
+
+/* ---------------------------------------------------------------------------
+ * Bars
+ * ------------------------------------------------------------------------ */
+
+.chart,
+.plotFrame {
+  position: relative;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  align-items: center;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+}
+
+ul.legend > li {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  white-space: nowrap;
+}
+
+ul.legend > li i {
+  flex: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  align-items: center;
+  padding-block: 0.5rem;
+  border-top: 1px solid var(--c-rule);
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+.rowActive {
+  background: var(--c-surface);
+}
+
+.totalRow {
+  border-top-color: var(--c-ink);
+  font-weight: 650;
+}
+
+.rowLabel {
+  text-wrap: balance;
+}
+
+.barLine {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 0.9375rem;
+}
+
+/* Bars grow from the left edge: square there, rounded at the data end. */
+.mark {
+  flex: none;
+  height: 0.625rem;
+  border-radius: 0 4px 4px 0;
+}
+
+.value {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--c-ink-soft);
+  white-space: nowrap;
+}
+
+.totalRow .value {
+  font-weight: 650;
+  color: var(--c-ink);
+}
+
+@media (max-width: 36rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Lines
+ * ------------------------------------------------------------------------ */
+
+.plotFrame {
+  min-width: 0;
+}
+
+/* Never wider than its frame, so the frame can shrink and be measured. */
+.plot {
+  display: block;
+  max-width: 100%;
+  cursor: crosshair;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+.plotPilih {
+  cursor: pointer;
+}
+
+.grid {
+  stroke: var(--c-rule);
+  stroke-width: 1;
+}
+
+.axis {
+  stroke: var(--c-ink-soft);
+  stroke-width: 1;
+}
+
+.crosshair {
+  stroke: var(--c-ink-soft);
+  stroke-width: 1;
+}
+
+.tandaGaris {
+  stroke: var(--c-ink-soft);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+/* Chart text is 12px, as in the site's other charts. */
+.tick,
+.axisTitle,
+.tandaTeks,
+.namaGaris,
+.pointLabel {
+  fill: var(--c-ink-soft);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Labels inside the plot sit on paper: a line that meets one goes behind. */
+.tandaTeks,
+.namaGaris,
+.pointLabel {
+  paint-order: stroke;
+  stroke: var(--c-paper);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.pointLabel {
+  fill: var(--c-ink);
+  font-weight: 650;
+}
+
+.line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.iceLine {
+  stroke: var(--c-ice);
+}
+
+.evLine {
+  stroke: var(--c-ev);
+}
+
+.dot {
+  stroke: var(--c-paper);
+  stroke-width: 2;
+}
+
+.iceDot {
+  fill: var(--c-ice);
+}
+
+.evDot {
+  fill: var(--c-ev);
+}
+
+/* ---------------------------------------------------------------------------
+ * Shared: tooltip and table view
+ * ------------------------------------------------------------------------ */
+
+.tooltip {
+  position: absolute;
+  z-index: 5;
+  translate: 0.75rem 0.75rem;
+  max-width: 17rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--c-rule);
+  border-radius: 3px;
+  background: var(--c-paper);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.14);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+/* To the left of its anchor, which is then its right edge. */
+.tooltipKiri {
+  translate: -0.75rem 0.75rem;
+}
+
+.tooltip p {
+  margin: 0;
+}
+
+.tooltip b {
+  font-weight: 650;
+}
+
+.tooltipTitle {
+  margin-bottom: 0.2rem !important;
+  color: var(--c-ink-soft);
+}
+
+.more {
+  font-size: 0.875rem;
+}
+
+.more table {
+  width: auto;
+  margin: 0.75rem 0 0;
+}
+
+.more td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The car a group of fields describes. */
+.mobil {
+  display: block;
+  width: 100%;
+  max-width: 15rem;
+  height: auto;
+  margin: 0 0 0.25rem;
+  fill: none;
+  stroke: var(--c-ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mobil g.ice {
+  color: var(--c-ice);
+}
+
+.mobil g.ev {
+  color: var(--c-ev);
+}
+
+/* Inside the drawing the side classes only set a colour. */
+.mobil g.ice,
+.mobil g.ev {
+  background: none;
+}
+
+.mobilTanah {
+  stroke: var(--c-rule);
+  stroke-width: 1;
+}
+
+.mobilBadan {
+  fill: var(--c-surface);
+}
+
+.mobilKaca {
+  fill: var(--c-paper);
+  stroke-width: 1;
+}
+
+.mobilGaris {
+  stroke: var(--c-ink-soft);
+  stroke-width: 1;
+}
+
+.mobilRoda {
+  fill: var(--c-paper);
+}
+
+.mobilTanda {
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.mobilAsap {
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-dasharray: 2 3;
+}
+
+.mobilIsi {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* A titled part of a group. On two columns the parts of both groups share
+ * their rows, so that "the car" and "what it runs on" line up across. */
+.bagian {
+  display: grid;
+  align-content: start;
+  gap: 1.1rem;
+  min-width: 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--c-ink);
+}
+
+/* The drawing already heads the car's first group: no rule between them. */
+.mobil + .bagian {
+  padding-top: 0.25rem;
+  border-top: 0;
+}
+
+.bagianJudul {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--c-ink-soft);
+}
+
+/* Stacked, the second car is set apart from the first one's fuel. */
+@media (max-width: 47.999rem) {
+  .sisi + .sisi {
+    margin-top: 1.75rem;
+    border-top: 2px solid var(--c-ink);
+  }
+}
+
+/* Rooftop solar: the figures, and the panels drawn beside the car. */
+.butir {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.75rem 1.5rem;
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--c-rule);
+  border-bottom: 1px solid var(--c-rule);
+  font-family: var(--ifm-font-family-base);
+}
+
+.butir dt {
+  font-size: 0.8125rem;
+  color: var(--c-ink-soft);
+}
+
+.butir dd {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.denah svg {
+  display: block;
+  max-width: 100%;
+}
+
+.denahMobil {
+  fill: var(--c-surface);
+  stroke: var(--c-ink);
+  stroke-width: 1.5;
+}
+
+.denahKaca {
+  fill: none;
+  stroke: var(--c-ink-soft);
+  stroke-width: 1;
+}
+
+.denahPanel {
+  fill: var(--c-ev);
+}
+
+/* ---------------------------------------------------------------------------
+ * Buttons in the article's suggestions, each setting a number of the
+ * calculator in place
+ * ------------------------------------------------------------------------ */
+
+.coba {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin-block: 0.4rem 0.2rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+
+.cobaLabel {
+  margin-right: 0.15rem;
+  color: var(--c-ink-soft);
+}
+
+.coba button {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--c-rule);
+  border-radius: 2px;
+  background: none;
+  color: var(--c-ink-soft);
+  font: inherit;
+  cursor: pointer;
+}
+
+.coba button:hover {
+  border-color: var(--c-ink-soft);
+  color: var(--c-ink);
+}
+
+.coba button[aria-pressed='true'] {
+  border-color: var(--c-ink);
+  color: var(--c-ink);
+  font-weight: 650;
+}
+
+/* Under the group pressed last: what the change did to the cost. */
+.cobaHasil {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.9rem;
+  margin-block: 0.45rem 0.3rem;
+  padding-block: 0.45rem;
+  border-block: 1px solid var(--c-rule);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.cobaHasil:empty {
+  display: none;
+}
+
+.cobaHasil > span {
+  white-space: nowrap;
+}
+
+.cobaHasil em {
+  flex-basis: 100%;
+  font-style: normal;
+}
+
+/* At the end of the article: the comparison as a link to pass on. */
+.bagikan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.bagikan button {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--c-rule);
+  border-radius: 2px;
+  background: none;
+  color: var(--c-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.bagikan button:hover {
+  border-color: var(--c-ink);
+}
+
+.bagikan span {
+  color: var(--c-ink-soft);
+}
+
+.bagikan input {
+  flex: 1 1 100%;
+  min-width: 0;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--c-rule);
+  border-radius: 2px;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font: inherit;
+}
+
+/* ---------------------------------------------------------------------------
+ * Fingers: targets of about 2.5rem, and fields that iOS does not zoom into
+ * ------------------------------------------------------------------------ */
+
+@media (pointer: coarse) {
+  .kalkulator select,
+  .kalkulator input[type='text'] {
+    min-height: 2.75rem;
+    font-size: 1rem;
+  }
+
+  .reset {
+    min-height: 2.75rem;
+  }
+
+  .seg button {
+    min-height: 2.5rem;
+    padding-inline: 0.75rem;
+  }
+
+  .coba {
+    gap: 0.5rem;
+  }
+
+  .coba button {
+    min-height: 2.5rem;
+    padding-inline: 0.75rem;
+  }
+
+  .lain > summary,
+  .more > summary {
+    --disclosure-pad: 0.65rem;
+    padding-block: 0.65rem;
+  }
+
+  .slider input {
+    height: 2.5rem;
+  }
+
+  .bagikan button {
+    min-height: 2.75rem;
+  }
+
+  .bagikan input {
+    min-height: 2.75rem;
+    font-size: 1rem;
+  }
+}
+
+/* The short form of the rooftop solar article, under its heading. */
+.suryaIsi {
+  margin-top: 1rem;
+}
+
+/* The generator post: each generator against the grid. */
+.genset {
+  margin: 0 0 var(--ifm-leading);
+}
+
+.genset table {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.genset td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.gensetPasang {
+  font-weight: normal;
+  font-size: 0.8125rem;
+  color: var(--c-ink-soft);
+}

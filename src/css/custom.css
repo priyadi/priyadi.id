@@ -460,6 +460,7 @@ html[data-theme='dark'] .theme-admonition.alert--secondary {
   font-weight: 650;
   line-height: 1.3;
   letter-spacing: 0;
+  text-wrap: balance;
 }
 
 .figure__content > :is(img, svg, canvas, video, iframe) {
@@ -472,11 +473,14 @@ html[data-theme='dark'] .theme-admonition.alert--secondary {
   margin-bottom: 0;
 }
 
+/* Held to about 80 characters a line, however wide the figure. */
 .figure__caption {
+  max-width: 36rem;
   margin-top: 0.7rem;
   font-size: 0.875rem;
   line-height: 1.45;
   color: var(--c-ink-soft);
+  text-wrap: pretty;
 }
 
 .figure__source {
