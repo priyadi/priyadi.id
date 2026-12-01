@@ -293,9 +293,9 @@ The skill starts from `scripts/posttexts.mjs`, which does the mechanical part:
 the title comes first, paragraphs are joined into single lines, and markdown
 marks are dropped. Links keep their text but not their address. Images,
 figures and components without content (charts, calculators, tools) are left
-out, and the script names those components. Footnotes become [1], [2]… and are
-listed with their addresses after a line at the end, to be cut out into the
-first comment. A heading's explicit id (`## Title {#id}`) is dropped.
+out, and the script names those components. Footnotes are left out, markers
+and all: the text is there to bring readers to the site, where the sources
+are. A heading's explicit id (`## Title {#id}`) is dropped.
 
 The skill then does what a script cannot: it writes out what live prose and
 charts would have said under the default scenario, rewrites sentences that

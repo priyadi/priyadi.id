@@ -19,9 +19,8 @@
  *   (charts, calculators, tools); those are named on stderr so the text
  *   around them can be checked
  * - an admonition keeps its title, or the name of its kind
- * - footnotes are numbered [1], [2]… in the order they are first cited, and
- *   listed with their addresses after a line at the end, ready to be cut out
- *   into the first comment
+ * - footnotes are left out, markers and all: the text is there to bring
+ *   readers to the site, where the sources are
  * - <sub> and <sup> become Unicode subscripts and superscripts where they
  *   exist (CO<sub>2</sub> → CO₂)
  */
@@ -108,15 +107,7 @@ function parse(source) {
 
 class Renderer {
   constructor() {
-    this.definitions = new Map(); // footnote identifier → node
-    this.cited = []; // footnote identifiers, in order of first citation
     this.skipped = [];
-  }
-
-  footnoteNumber(identifier) {
-    let index = this.cited.indexOf(identifier);
-    if (index < 0) index = this.cited.push(identifier) - 1;
-    return index + 1;
   }
 
   skip(component) {
@@ -154,8 +145,6 @@ class Renderer {
       case 'mdxJsxFlowElement':
         return this.element(node, true);
       case 'footnoteDefinition':
-        this.definitions.set(node.identifier, node);
-        return '';
       case 'html': // only in plain markdown, which these posts are not
       case 'yaml':
       case 'mdxjsEsm':
@@ -247,7 +236,7 @@ class Renderer {
       case 'imageReference':
         return '';
       case 'footnoteReference':
-        return `[${this.footnoteNumber(node.identifier)}]`;
+        return '';
       case 'mdxJsxTextElement':
         return this.element(node, false);
       case 'mdxTextExpression':
@@ -259,44 +248,11 @@ class Renderer {
         return node.value ?? '';
     }
   }
-
-  // Footnotes keep their addresses: they are the sources.
-  footnotes() {
-    const lines = [];
-    // A footnote may cite another, so the list can grow while it is written.
-    for (let i = 0; i < this.cited.length; i++) {
-      const definition = this.definitions.get(this.cited[i]);
-      if (!definition) continue;
-      const text = definition.children
-        .map((child) => (child.type === 'paragraph'
-          ? this.withUrls(child.children)
-          : this.block(child)))
-        .join(' ')
-        .trim();
-      lines.push(`[${i + 1}] ${text}`);
-    }
-    return lines.join('\n');
-  }
-
-  withUrls(nodes) {
-    return nodes
-      .map((node) => {
-        if (node.type !== 'link') return this.phrase(node);
-        const text = this.inline(node.children).trim();
-        return text && text !== node.url ? `${text} ${node.url}` : node.url;
-      })
-      .join('');
-  }
 }
 
 export function postText(source) {
   const tree = parse(source);
   const renderer = new Renderer();
-
-  // Definitions first, so citations can be numbered as they are met.
-  for (const node of tree.children) {
-    if (node.type === 'footnoteDefinition') renderer.definitions.set(node.identifier, node);
-  }
 
   const frontMatter = tree.children.find((node) => node.type === 'yaml');
   const data = frontMatter ? loadYaml(frontMatter.value) ?? {} : {};
@@ -306,8 +262,6 @@ export function postText(source) {
     parts.push(title ? renderer.inline(title.children ?? []).trim() : String(data.title));
   }
   parts.push(renderer.blocks(tree.children));
-  const notes = renderer.footnotes();
-  if (notes) parts.push(`———\n\n${notes}`);
 
   const text = parts
     .join('\n\n')

@@ -8,7 +8,8 @@ argument-hint: "[post directory or part of its name] [platform]"
 
 Posts are shared on social media as their text rather than as a link, mostly on
 Facebook, which ranks posts with links lower. The text has to stand on its own:
-no markdown, no page around it. `scripts/posttexts.mjs` does the mechanical part
+no markdown, no page around it. Its job is to bring readers to the site, so it
+carries no references: a reader who wants the sources finds them on the site. `scripts/posttexts.mjs` does the mechanical part
 of the conversion. It cannot know what a chart shows, what an interactive
 component would have said, or which sentence points at something that is no
 longer there. Your job is to finish what it starts.
@@ -45,8 +46,7 @@ left out. The text has:
 - no markdown marks; links keep their text but lose their address
 - images, figures and components without content left out
 - admonitions with their title, or the name of their kind
-- footnotes numbered [1], [2]…, listed with their addresses after a `———`
-  line at the end
+- footnotes left out, markers and all
 
 Use it as the starting point. Most of a prose-only post can go through
 unchanged.
@@ -86,8 +86,9 @@ written with care; it is not yours to improve.
   nilai di dekat setiap ilustrasi", "pilih skenario lain", "klik di sini".
   Rewrite them to say what is there, or that it is on the site.
 - Links whose text means nothing without the address ("di sini", "tautan
-  ini"). Name the place instead, or move the address to the first comment
-  as a footnote.
+  ini"). Name the place instead.
+- Sentences that point at a footnote or a source list ("lihat catatan kaki",
+  "sumber di akhir tulisan"). Drop the pointer; the sources are on the site.
 - Tables: turn them into short lists or sentences. Social media does not
   line up columns.
 - Code: keep it if it is short and the post is about it; otherwise describe
@@ -105,11 +106,12 @@ cut, or whether to split it into a thread; do not cut on your own.
 
 ## 5. The first comment
 
-After the post, a `———` line, then the first comment: the post's address, then
-the footnotes as the script listed them. If the post has interactive parts,
-the address comes with one short line saying what the reader can do there.
-On a platform where links in the post cost nothing, this can go at the end of
-the post instead; on one with threads, it is the first reply.
+After the post, a `———` line, then the first comment: the post's address and
+nothing else. No footnotes, sources or reference list. If the post has
+interactive parts, the address comes with one short line saying what the
+reader can do there. On a platform where links in the post cost nothing, this
+can go at the end of the post instead; on one with threads, it is the first
+reply.
 
 ```
 [post text]
@@ -117,13 +119,9 @@ the post instead; on one with threads, it is the first reply.
 ———
 
 Versi interaktif, dengan angka yang bisa diubah: https://priyadi.id/datacenter-ai-di-orbit/
-
-[1] …
-[2] …
 ```
 
-Without interactive parts, the address alone is enough. Without footnotes,
-the comment is just the address.
+Without interactive parts, the address alone is enough.
 
 ## 6. Write and report
 
