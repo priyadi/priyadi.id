@@ -13,6 +13,24 @@ import undatedUrlsPlugin, {
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
+// Drops footnote definitions from a post's Markdown: a `[^label]:` line and
+// the blank or indented lines that continue it. Used for the reading time,
+// so a post's list of sources doesn't count as reading.
+function stripFootnotes(markdown: string): string {
+  let inFootnote = false;
+  return markdown
+    .split('\n')
+    .filter((line) => {
+      if (/^\[\^[^\]]+\]:/.test(line)) {
+        inFootnote = true;
+      } else if (inFootnote && line.trim() !== '' && !/^[ \t]/.test(line)) {
+        inFootnote = false;
+      }
+      return !inFootnote;
+    })
+    .join('\n');
+}
+
 const config: Config = {
   title: 'priyadi.id',
   // Shown at the top of the front page. May use *emphasis*, **strong** and
@@ -88,6 +106,10 @@ const config: Config = {
           blogDescription:
             'Esai berbahasa Indonesia tentang politik, lingkungan, agama, sejarah, bahasa, teknologi informasi, energi, dan keuangan, dengan data dan sumbernya.',
           showReadingTime: true,
+          // Count the article only: footnote definitions (a `[^label]:` line
+          // and its indented continuation lines) are sources, not reading.
+          readingTime: ({content, defaultReadingTime, ...rest}) =>
+            defaultReadingTime({...rest, content: stripFootnotes(content)}),
           feedOptions: {
             type: ['rss', 'atom'],
             xslt: true,
