@@ -30,6 +30,17 @@
  *       fit: contain          # default; `cover` fills a square, for photos
  *       position: left top    # which part survives the crop when `cover`
  *
+ *     socialcard:
+ *       variant: backdrop     # a photo behind the right of the card
+ *       image: ./photo.jpeg
+ *       position: right center  # which part survives the crop
+ *
+ * A backdrop fills the card from top to bottom and fades into the paper on
+ * every side, so it has no edge: under the headline on the left, under the
+ * masthead along the top and under the hill along the bottom. It suits a
+ * dark photo with its subject to the right; a light one shows as a pale
+ * patch however it fades.
+ *
  * `title` and `description` in the block override those of the post, and
  * `description: false` leaves it out. `kicker` adds a label before the date.
  *
@@ -516,6 +527,71 @@ function figureSide(card, postDir) {
   return {width, node: image(src, {...frame, width, height})};
 }
 
+/**
+ * The backdrop variant: the image as tall as the card on its right, faded
+ * into the paper on every side. Returns the layer and the width left for
+ * the headline. Composed here, in resvg, because satori has no masks.
+ */
+function backdrop(card, postDir) {
+  if (!card.image) throw new Error('variant "backdrop" needs an `image`');
+  const file = path.resolve(postDir, card.image);
+  const mime = MIME[path.extname(file).toLowerCase()];
+  if (!mime || mime === 'image/svg+xml') {
+    throw new Error(`a backdrop is a raster image: ${card.image}`);
+  }
+  const data = fs.readFileSync(file);
+  const size = imageSize(data);
+
+  // As tall as the card, at most three quarters of its width; a wider image
+  // is cropped at `position`.
+  const width = Math.min(Math.round((W * 3) / 4), Math.round((H * size.width) / size.height));
+  const left = W - width;
+  const [px = 'center', py = 'center'] = String(card.position ?? 'center').split(/\s+/);
+  const align = (word) =>
+    ({left: 'Min', top: 'Min', right: 'Max', bottom: 'Max'})[word] ?? 'Mid';
+  // `position: top` alone means the vertical one.
+  const [ax, ay] = ['top', 'bottom'].includes(px) ? ['center', px] : [px, py];
+  const aspect = `x${align(ax)}Y${align(ay)} slice`;
+
+  // A fade as gradient stops: smoothstep, so it has no visible start or end.
+  const ramp = (from, to, flip) =>
+    Array.from({length: 9}, (_, i) => {
+      const t = i / 8;
+      const a = flip ? 1 - smooth(0, 1, t) : smooth(0, 1, t);
+      return `<stop offset="${(from + (to - from) * t).toFixed(4)}" stop-color="#fff" stop-opacity="${a.toFixed(3)}"/>`;
+    }).join('');
+  // Across: in over the left 55%, out over the last 4%. Down: in under the
+  // masthead, out above the hill, which covers the rest.
+  const across = ramp(0, 0.55) + ramp(0.96, 1, true);
+  const down = ramp(BAR / H, 0.3) + ramp(0.72, 1, true);
+  const href = `data:${mime};base64,${data.toString('base64')}`;
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${H}">` +
+    '<defs>' +
+    `<linearGradient id="x" x2="1" y2="0">${across}</linearGradient>` +
+    `<linearGradient id="y" x2="0" y2="1">${down}</linearGradient>` +
+    `<mask id="mx"><rect width="${width}" height="${H}" fill="url(#x)"/></mask>` +
+    `<mask id="my"><rect width="${width}" height="${H}" fill="url(#y)"/></mask>` +
+    '</defs>' +
+    `<rect width="${width}" height="${H}" fill="${C.paper}"/>` +
+    '<g mask="url(#mx)"><g mask="url(#my)">' +
+    `<image width="${width}" height="${H}" preserveAspectRatio="${aspect}" href="${href}"/>` +
+    '</g></g></svg>';
+  const png = new Resvg(svg, {font: RESVG_FONTS}).render().asPng();
+
+  return {
+    // The headline may run into the faded part, not past its middle.
+    columnW: left + Math.round(width * 0.3) - MARGIN,
+    node: image(`data:image/png;base64,${png.toString('base64')}`, {
+      position: 'absolute',
+      left,
+      top: 0,
+      width,
+      height: H,
+    }),
+  };
+}
+
 // --- The card ----------------------------------------------------------------
 
 async function drawCard(post) {
@@ -523,13 +599,19 @@ async function drawCard(post) {
   const variant = card.variant ?? 'pattern';
 
   let side = null;
+  let behind = null;
   if (variant === 'stat') side = await statSide(card);
   else if (variant === 'figure') side = figureSide(card, post.dir);
+  else if (variant === 'backdrop') behind = backdrop(card, post.dir);
   else if (variant !== 'pattern') {
     throw new Error(`unknown variant "${variant}"`);
   }
 
-  const columnW = side ? W - 2 * MARGIN - GAP - side.width : 640;
+  const columnW = side
+    ? W - 2 * MARGIN - GAP - side.width
+    : behind
+      ? Math.min(640, behind.columnW)
+      : 640;
 
   // Headline: the largest size that leaves it within its share of the column.
   const LINE = 1.08; // line height of the headline
@@ -650,6 +732,7 @@ async function drawCard(post) {
       backgroundColor: C.paper,
       color: C.ink,
     },
+    behind?.node,
     image(landscape(post.slug, {sun: variant === 'pattern'}), {
       position: 'absolute',
       left: 0,
