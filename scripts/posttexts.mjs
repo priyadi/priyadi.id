@@ -12,7 +12,9 @@
  * paragraphs are joined into single lines, and:
  *
  * - the title comes first, then the post
- * - emphasis, code and heading marks are dropped, keeping the words
+ * - a heading keeps a # per level below the title (## → #, ### → ##), so it
+ *   stands out from the paragraphs around it
+ * - emphasis and code marks are dropped, keeping the words
  * - a link keeps its text but not its address, since Facebook ranks posts
  *   with links lower
  * - images and figures are left out, and so are components without content
@@ -125,8 +127,10 @@ class Renderer {
   block(node) {
     switch (node.type) {
       case 'paragraph':
-      case 'heading':
         return this.inline(node.children).trim();
+      case 'heading':
+        // A section of the post (##) is one #, a subsection two, and so on.
+        return `${'#'.repeat(Math.max(1, node.depth - 1))} ${this.inline(node.children).trim()}`;
       case 'thematicBreak':
         return '* * *';
       case 'blockquote':

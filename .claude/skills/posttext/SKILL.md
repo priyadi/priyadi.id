@@ -43,7 +43,9 @@ left out. The text has:
 
 - the title first, then the post, with paragraphs joined into single lines
   (Facebook, like most platforms, keeps every line break)
-- no markdown marks; links keep their text but lose their address
+- headings marked with `#`, one per level below the title (`##` → `#`,
+  `###` → `##`); no other markdown marks
+- links keep their text but lose their address
 - images, figures and components without content left out
 - admonitions with their title, or the name of their kind
 - footnotes left out, markers and all
@@ -93,8 +95,10 @@ written with care; it is not yours to improve.
   line up columns.
 - Code: keep it if it is short and the post is about it; otherwise describe
   it.
-- Headings stay as lines of their own between paragraphs, as the script left
-  them.
+- Headings stay as lines of their own between paragraphs, marked with `#` as
+  the script left them: one for a section (`##` in the post), two for a
+  subsection (`###`). Without the mark a heading reads as a short paragraph.
+  Keep the marks; the title, on the first line, has none.
 
 Do not add emoji, hashtags, calls to action, a summary or a new opening. Do not
 use the Unicode "bold" or "italic" letters (𝗯𝗼𝗹𝗱): screen readers and search do
