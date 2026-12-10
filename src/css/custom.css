@@ -220,15 +220,17 @@ h4 {
  * ------------------------------------------------------------------------ */
 
 .prose {
+  --prose-size: 1.1875rem;
+
   font-family: var(--font-body);
-  font-size: 1.1875rem;
+  font-size: var(--prose-size);
   line-height: 1.6;
   overflow-wrap: break-word;
 }
 
 @media (min-width: 48rem) {
   .prose {
-    font-size: 1.25rem;
+    --prose-size: 1.25rem;
   }
 }
 
@@ -239,6 +241,11 @@ h4 {
 
 .prose.markdown > * + * {
   margin-top: 1.4em;
+}
+
+/* Boxes set in smaller sans type keep the gap of the body text above them. */
+.prose.markdown > * + :is(table, .theme-admonition, details, .tabs-container) {
+  margin-top: calc(1.4 * var(--prose-size));
 }
 
 /* Standalone pages (src/pages/*.md) open with their own h1. */
