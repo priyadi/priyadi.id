@@ -1,0 +1,33 @@
+/* The two buttons side by side, wrapping on a narrow screen. */
+.baris {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Hairline button (DESIGN.md, Components > Buttons). */
+.tombol,
+.tombolAtas {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--c-rule);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--c-ink);
+  font: inherit;
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+
+.tombol:hover,
+.tombolAtas:hover {
+  border-color: var(--c-ink);
+}
+
+/* While the button is not pressed, the article's footnote markers and its
+   footnote list are hidden. */
+:global(article):has(.tombol[aria-pressed='false'])
+  :global(sup):has(> :global(a[data-footnote-ref])),
+:global(article):has(.tombol[aria-pressed='false'])
+  :global(section[data-footnotes]) {
+  display: none;
+}
