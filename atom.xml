@@ -2,11 +2,157 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://priyadi.id/</id>
     <title>priyadi.id Blog</title>
-    <updated>2026-12-11T00:00:00.000Z</updated>
+    <updated>2026-12-22T00:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://priyadi.id/"/>
     <subtitle>priyadi.id Blog</subtitle>
     <icon>https://priyadi.id/img/favicon.ico</icon>
+    <entry>
+        <title type="html"><![CDATA[Menguji Beban Lengkung Jembatan Kerch]]></title>
+        <id>https://priyadi.id/jembatan-kerch/</id>
+        <link href="https://priyadi.id/jembatan-kerch/"/>
+        <updated>2026-12-22T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Simulator dua bentang lengkung Jembatan Kerch, untuk kereta dan untuk jalan raya. Putuskan penggantung, ubah bebannya, lihat apakah jembatan masih bisa berdiri.]]></summary>
+        <content type="html"><![CDATA[
+<p class="drop-cap">Pada 17 November 2026, melalui sebuah serangan, sebuah lengkung baja Jembatan
+Kerch jatuh ke laut bersama bentang (<a href="https://en.wikipedia.org/wiki/Span_(engineering)" target="_blank" rel="noopener noreferrer" class=""><em>span</em></a>) jalan raya di bawahnya.<sup><a href="https://priyadi.id/jembatan-kerch/#user-content-fn-runtuh-b49918" id="user-content-fnref-runtuh-b49918" data-footnote-ref="true" aria-describedby="footnote-label" class="anchorTargetStickyNavbar_Vzrq">1</a></sup> Lengkung di
+sebelahnya, yang digunakan oleh jalur kereta, masih berdiri.<sup><a href="https://priyadi.id/jembatan-kerch/#user-content-fn-kereta-b49918" id="user-content-fnref-kereta-b49918" data-footnote-ref="true" aria-describedby="footnote-label" class="anchorTargetStickyNavbar_Vzrq">2</a></sup> Kedua
+lengkung ini panjangnya sama, tingginya sama, dan dipasang pada tahun yang sama.
+Tetapi yang satu didesain untuk beban kereta barang, yang satu lagi menyandang
+beban truk dan mobil.</p>
+<p>Untuk memahami bagaimana kedua ruas jembatan menahan beban, saya membuat sebuah
+simulator dengan bantuan AI. Simulator dibuat dengan UI mirip game <a href="https://www.chroniclogic.com/about.htm" target="_blank" rel="noopener noreferrer" class="">Bridge
+Builder</a>, permainan pembangunan jembatan
+yang saya mainkan lebih dari dua dekade yang lalu. Hanya saja di sini jembatan
+sudah dibuat, dan kita hanya bisa menghilangkan atau menggandakan ruas.</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="dua-lengkung-di-atas-alur-pelayaran">Dua lengkung di atas alur pelayaran<a href="https://priyadi.id/jembatan-kerch/#dua-lengkung-di-atas-alur-pelayaran" class="hash-link" aria-label="Taut langsung ke Dua lengkung di atas alur pelayaran" title="Taut langsung ke Dua lengkung di atas alur pelayaran" translate="no">​</a></h2>
+<p>Jembatan Kerch, juga disebut Jembatan Krimea, adalah simbol dari penjajahan
+Rusia terhadap Krimea, Ukraina. Karenanya, jembatan ini menjadi salah satu
+target militer utama Ukraina. Jembatan ini terdiri atas dua jembatan yang
+berjajar: empat lajur jalan raya dan dua jalur rel kereta.<sup><a href="https://priyadi.id/jembatan-kerch/#user-content-fn-wiki-b49918" id="user-content-fnref-wiki-b49918" data-footnote-ref="true" aria-describedby="footnote-label" class="anchorTargetStickyNavbar_Vzrq">3</a></sup> Bagian jalan
+raya diresmikan Vladimir Putin pada 15 Mei 2018 dan dibuka untuk mobil keesokan
+harinya.<sup><a href="https://priyadi.id/jembatan-kerch/#user-content-fn-cgtn-b49918" id="user-content-fnref-cgtn-b49918" data-footnote-ref="true" aria-describedby="footnote-label" class="anchorTargetStickyNavbar_Vzrq">4</a></sup> Bagian kereta diresmikan pada 23 Desember 2019.<sup><a href="https://priyadi.id/jembatan-kerch/#user-content-fn-wiki-b49918" id="user-content-fnref-wiki-b49918-2" data-footnote-ref="true" aria-describedby="footnote-label" class="anchorTargetStickyNavbar_Vzrq">3</a></sup></p>
+<p>Putin meresmikannya dengan mengemudikan sendiri sebuah truk KamAZ berwarna
+oranye.<sup><a href="https://priyadi.id/jembatan-kerch/#user-content-fn-kamaz-b49918" id="user-content-fnref-kamaz-b49918" data-footnote-ref="true" aria-describedby="footnote-label" class="anchorTargetStickyNavbar_Vzrq">5</a></sup> Di belakangnya mengikuti iring-iringan 36 truk proyek, yang
+sekaligus menguji kekuatan jembatan itu.<sup><a href="https://priyadi.id/jembatan-kerch/#user-content-fn-36-b49918" id="user-content-fnref-36-b49918" data-footnote-ref="true" aria-describedby="footnote-label" class="anchorTargetStickyNavbar_Vzrq">6</a></sup> Iring-iringan itu menempuh 19 km
+dalam 16 menit.<sup><a href="https://priyadi.id/jembatan-kerch/#user-content-fn-interfax-b49918" id="user-content-fnref-interfax-b49918" data-footnote-ref="true" aria-describedby="footnote-label" class="anchorTargetStickyNavbar_Vzrq">7</a></sup></p>
+<p>Kedua jembatan didirikan di atas alur pelayaran
+(<a href="https://en.wikipedia.org/wiki/Fairway_(navigation)" target="_blank" rel="noopener noreferrer" class=""><em>fairway</em></a>), masing-masing dengan satu
+bentang lengkung sepanjang sekitar 227 meter. Puncak lengkungnya 45 meter di
+atas dasar strukturnya, atau 80 meter di atas permukaan laut, sehingga kapal
+bisa lewat di bawahnya dengan ruang bebas 35 meter.<sup><a href="https://priyadi.id/jembatan-kerch/#user-content-fn-jalan-b49918" id="user-content-fnref-jalan-b49918" data-footnote-ref="true" aria-describedby="footnote-label" class="anchorTargetStickyNavbar_Vzrq">8</a></sup></p>
+<p>Ruas kereta dipasang terlebih dahulu. Dengan berat lebih dari 6.000 ton,
+ruas jembatan diapungkan di atas ponton dan ditarik sejauh 5 kilometer oleh
+lebih dari sepuluh kapal pada malam 27–28 Agustus 2017.<sup><a href="https://priyadi.id/jembatan-kerch/#user-content-fn-apung-b49918" id="user-content-fnref-apung-b49918" data-footnote-ref="true" aria-describedby="footnote-label" class="anchorTargetStickyNavbar_Vzrq">9</a></sup> Sesampainya di
+alur pelayaran, 16 dongkrak berkapasitas 650 ton menariknya naik ke ketinggian
+35 meter dalam waktu sekitar 12 jam.<sup><a href="https://priyadi.id/jembatan-kerch/#user-content-fn-angkat-b49918" id="user-content-fnref-angkat-b49918" data-footnote-ref="true" aria-describedby="footnote-label" class="anchorTargetStickyNavbar_Vzrq">10</a></sup></p>
+<p>Ruas jalan raya direncanakan lebih ringan, hampir 5.000 ton. Lantai jalannya
+digantung pada 44 kabel, 22 di setiap sisi, berjarak 9,6 meter. Kabel terpendek
+5 meter, yang terpanjang 44 meter, masing-masing setebal 6 cm dengan gaya tarik
+minimum 3.660 kN.<sup><a href="https://priyadi.id/jembatan-kerch/#user-content-fn-jalan-b49918" id="user-content-fnref-jalan-b49918-2" data-footnote-ref="true" aria-describedby="footnote-label" class="anchorTargetStickyNavbar_Vzrq">8</a></sup></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="simulatornya">Simulatornya<a href="https://priyadi.id/jembatan-kerch/#simulatornya" class="hash-link" aria-label="Taut langsung ke Simulatornya" title="Taut langsung ke Simulatornya" translate="no">​</a></h2>
+<p>Pilih jembatan yang akan disimulasikan di panel bawah simulator, lalu kirimkan beban. Warna
+kuning-merag berarti ditarik
+(<a href="https://en.wikipedia.org/wiki/Tension_(physics)" target="_blank" rel="noopener noreferrer" class=""><em>tension</em></a>), warna biru-ungu
+berarti ditekan
+(<a href="https://en.wikipedia.org/wiki/Compression_(physics)" target="_blank" rel="noopener noreferrer" class=""><em>compression</em></a>). Semakin
+gelap warnanya, semakin dekat ruas tersebut ke batas kekuatannya.</p>
+<figure class="figure bleed-full"><p class="figure__title">Simulator beban dua bentang lengkung Jembatan Kerch</p><div class="figure__content"><div class="fallback_fMdW">Memuat simulator…</div></div><figcaption class="figure__caption">Ketuk penggantung, lengkung, dek, atau rangka untuk mengikuti gayanya di meteran. Ikon di tepi kanan memilih alat: periksa, putuskan, pasang, atau gandakan penggantung, lalu urungkan atau bangun ulang. Pada papan ketik, spasi menjalankan atau menjeda, dan panah kiri dan kanan berpindah bagian. Lendutan digambar diperbesar; atur dengan penggeser.<span class="figure__source">Sumber: <!-- -->Bentang dan tinggi lengkung, jumlah dan jarak kabel jalan raya: <a href="https://en.portnews.ru/news/243172" target="_blank" rel="noopener noreferrer" class="">PortNews, 2017</a>. Ukuran dan kekuatan batang: nilai simulasi.</span></figcaption></figure>
+<p>Pada lengkung jalan raya, salah satu pilihan lalu lintasnya adalah <em>Vladimir
+Putin</em>: sebuah KamAZ oranye memimpin 36 truk di belakangnya, seperti pada hari
+peresmian. Berat truk dan jarak di antaranya adalah nilai simulasi, karena
+sumber-sumber tidak menyebut apakah truk-truk itu bermuatan.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="yang-terlihat-di-simulator">Yang terlihat di simulator<a href="https://priyadi.id/jembatan-kerch/#yang-terlihat-di-simulator" class="hash-link" aria-label="Taut langsung ke Yang terlihat di simulator" title="Taut langsung ke Yang terlihat di simulator" translate="no">​</a></h2>
+<p>Lengkungnya hampir selalu biru. Di simulator, jembatan memikul beban dengan cara
+ditekan, seperti busur yang didorong dari atas. Penggantungnya
+(<a href="https://en.wikipedia.org/wiki/Tie_(engineering)" target="_blank" rel="noopener noreferrer" class=""><em>hanger</em></a>) umumnya berwarna
+hangat, karena mereka ditarik oleh dek
+(<a href="https://en.wikipedia.org/wiki/Deck_(bridge)" target="_blank" rel="noopener noreferrer" class=""><em>deck</em></a>) yang tergantung di
+bawahnya.</p>
+<p>Dek tidak hanya menjadi lantai. Di simulator ini, dek juga mengikat kedua kaki
+lengkung agar tidak terdorong melebar. Lengkung semacam ini disebut lengkung
+terikat (<a href="https://en.wikipedia.org/wiki/Tied-arch_bridge" target="_blank" rel="noopener noreferrer" class=""><em>tied arch</em></a>), dan
+memang begitu jenis bentang kedua jembatan ini.<sup><a href="https://priyadi.id/jembatan-kerch/#user-content-fn-wiki-b49918" id="user-content-fnref-wiki-b49918-3" data-footnote-ref="true" aria-describedby="footnote-label" class="anchorTargetStickyNavbar_Vzrq">3</a></sup> Karena itu, jika beban
+sampai mematahkan dek, lengkungnya ikut ambruk: kakinya tidak lagi dipegangi.</p>
+<p>Putuskan satu penggantung, dan dua tetangganya langsung menanggung bebannya.
+Putuskan beberapa yang berdekatan, dan deknya mulai melendut
+(<a href="https://en.wikipedia.org/wiki/Deflection_(engineering)" target="_blank" rel="noopener noreferrer" class=""><em>deflection</em></a>) di
+celah tersebut. Pada bentang jalan raya, kabel bisa kendur kalau tidak ditarik. Pada
+bentang kereta, penggantungnya kaku dan bisa ikut ditekan.</p>
+<figure class="figure"><p class="figure__title">Dua bentang lengkung: berat, beban, dan lendutan</p><div class="figure__content"><div class="bars_HrHu"><div><p class="barh__sFW">Berat bentang, ton</p><div class="row_UpZL"><span>Kereta</span><div><i class="rail_qNnt" style="width:62%"></i><b>lebih dari 6.000</b></div></div><div class="row_UpZL"><span>Jalan raya</span><div><i class="road_wu7i" style="width:51.66666666666667%"></i><b>hampir 5.000</b></div></div></div><div><p class="barh__sFW">Lalu lintas terberat di model, ton per meter</p><div class="row_UpZL"><span>Kereta</span><div><i class="rail_qNnt" style="width:62%"></i><b>12,4</b></div></div><div class="row_UpZL"><span>Jalan raya</span><div><i class="road_wu7i" style="width:45.33021442495126%"></i><b>9,1</b></div></div></div><div><p class="barh__sFW">Lendutan simulasi, beban berat yang sama di separuh bentang, mm</p><div class="row_UpZL"><span>Kereta</span><div><i class="rail_qNnt" style="width:7.6962249588218805%"></i><b>49</b></div></div><div class="row_UpZL"><span>Jalan raya</span><div><i class="road_wu7i" style="width:62%"></i><b>397</b></div></div></div></div></div><figcaption class="figure__caption">Berat bentang adalah angka yang dilaporkan pembangun pada 2017; berat bentang jalan raya masih berupa rencana. Dua baris lainnya dihitung oleh simulator ini.<span class="figure__source">Sumber: <a href="https://en.portnews.ru/news/244667" target="_blank" rel="noopener noreferrer" class="">PortNews</a> dan <a href="https://en.portnews.ru/news/243172" target="_blank" rel="noopener noreferrer" class="">PortNews</a>, 2017; perhitungan simulator.</span></figcaption></figure>
+<p>Di model ini, dek kereta adalah rangka
+(<a href="https://en.wikipedia.org/wiki/Truss" target="_blank" rel="noopener noreferrer" class=""><em>truss</em></a>) baja yang dalam, dan keretanya
+berjalan di dalam rangka itu. Dek jalan raya adalah gelagar
+(<a href="https://en.wikipedia.org/wiki/Girder" target="_blank" rel="noopener noreferrer" class=""><em>girder</em></a>) yang dangkal, digantung pada
+kabel yang ramping. Berat kedua bentang terpaut sekitar seribu ton, tetapi di
+model, bentang kereta menaruh bajanya di tempat yang melawan lentur
+(<a href="https://en.wikipedia.org/wiki/Bending" target="_blank" rel="noopener noreferrer" class=""><em>bending</em></a>). Hasilnya, dengan beban
+yang sama di separuh bentang, dek kereta di simulator melendut jauh lebih
+sedikit.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="yang-nyata-dan-yang-hasil-spekulasi">Yang nyata dan yang hasil spekulasi<a href="https://priyadi.id/jembatan-kerch/#yang-nyata-dan-yang-hasil-spekulasi" class="hash-link" aria-label="Taut langsung ke Yang nyata dan yang hasil spekulasi" title="Taut langsung ke Yang nyata dan yang hasil spekulasi" translate="no">​</a></h2>
+<p>Panjang bentang, tinggi lengkung, dan jumlah serta jarak kabel jalan raya
+berasal dari laporan pembangunnya.<sup><a href="https://priyadi.id/jembatan-kerch/#user-content-fn-jalan-b49918" id="user-content-fnref-jalan-b49918-3" data-footnote-ref="true" aria-describedby="footnote-label" class="anchorTargetStickyNavbar_Vzrq">8</a></sup> Jumlah penggantung lengkung kereta
+(lima belas) dan rangka dek berbentuk W adalah hasil dari pengamatan pada foto,
+bukan data resmi.</p>
+<p>Ukuran dan kekuatan setiap batang adalah nilai simulasi, bukan angka jembatan
+yang sebenarnya. Simulator ini bisa menunjukkan bagaimana beban berpindah di
+dalam setiap bentuk, tetapi tidak bisa mengatakan beban apa yang sanggup ditahan
+jembatan yang asli, apalagi menilai kerusakannya.</p>
+<p>Yang dihitung adalah lentur, gaya aksial (<a href="https://en.wikipedia.org/wiki/Axial_loading" target="_blank" rel="noopener noreferrer" class=""><em>axial
+load</em></a>), getaran, dan kabel yang
+kendur, 120 kali per detik, dalam dua dimensi. Kedua sisi jembatan digabung,
+sehingga setiap penggantung di simulator mewakili sepasang penggantung kiri dan
+kanan. Yang tidak dihitung: tekuk
+(<a href="https://en.wikipedia.org/wiki/Buckling" target="_blank" rel="noopener noreferrer" class=""><em>buckling</em></a>), angin, puntir
+(<a href="https://en.wikipedia.org/wiki/Torsion_(mechanics)" target="_blank" rel="noopener noreferrer" class=""><em>torsion</em></a>), kelelahan
+logam (<a href="https://en.wikipedia.org/wiki/Fatigue_(material)" target="_blank" rel="noopener noreferrer" class=""><em>fatigue</em></a>), dan
+ledakan.</p>
+<!-- -->
+<!-- -->
+<section data-footnotes="true" class="footnotes"><h2 class="anchor anchorTargetStickyNavbar_Vzrq sr-only" id="footnote-label">Catatan kaki<a href="https://priyadi.id/jembatan-kerch/#footnote-label" class="hash-link" aria-label="Taut langsung ke Catatan kaki" title="Taut langsung ke Catatan kaki" translate="no">​</a></h2>
+<ol>
+<li class="anchorTargetStickyNavbar_Vzrq" id="user-content-fn-runtuh-b49918">
+<p><a href="https://www.kyivpost.com/post/90298" target="_blank" rel="noopener noreferrer" class="">Crimean Bridge Arch Collapses Into Sea After Fresh Ukrainian Missile Strike</a>, Kyiv Post, 17 November 2026. Lihat juga <a href="https://united24media.com/war-in-ukraine/ukraine-strikes-crimean-bridge-again-this-time-an-entire-road-section-falls-into-the-sea-24432" target="_blank" rel="noopener noreferrer" class="">Ukraine Strikes Crimean Bridge Again—This Time an Entire Road Section Falls Into the Sea</a>, United24 Media, 17 November 2026. <a href="https://priyadi.id/jembatan-kerch/#user-content-fnref-runtuh-b49918" data-footnote-backref="" aria-label="Kembali ke teks" class="data-footnote-backref">↩</a></p>
+</li>
+<li class="anchorTargetStickyNavbar_Vzrq" id="user-content-fn-kereta-b49918">
+<p><a href="https://www.military.com/ukraine-strikes-section-of-russias-crimean-bridge-two-days-before-putin-meets-trump-xi" target="_blank" rel="noopener noreferrer" class="">Ukraine Drones and Missiles Collapse Russia's Kerch Bridge Road Span Days Before Putin, Trump and Xi Meet</a>, Military.com, 17 November 2026, mengutip CNN dan Vedomosti. <a href="https://priyadi.id/jembatan-kerch/#user-content-fnref-kereta-b49918" data-footnote-backref="" aria-label="Kembali ke teks" class="data-footnote-backref">↩</a></p>
+</li>
+<li class="anchorTargetStickyNavbar_Vzrq" id="user-content-fn-wiki-b49918">
+<p><a href="https://en.wikipedia.org/wiki/Crimean_Bridge" target="_blank" rel="noopener noreferrer" class="">Crimean Bridge</a>, Wikipedia, diakses 22 Desember 2026. <a href="https://priyadi.id/jembatan-kerch/#user-content-fnref-wiki-b49918" data-footnote-backref="" aria-label="Kembali ke teks" class="data-footnote-backref">↩</a> <a href="https://priyadi.id/jembatan-kerch/#user-content-fnref-wiki-b49918-2" data-footnote-backref="" aria-label="Kembali ke teks" class="data-footnote-backref">↩<sup>2</sup></a> <a href="https://priyadi.id/jembatan-kerch/#user-content-fnref-wiki-b49918-3" data-footnote-backref="" aria-label="Kembali ke teks" class="data-footnote-backref">↩<sup>3</sup></a></p>
+</li>
+<li class="anchorTargetStickyNavbar_Vzrq" id="user-content-fn-cgtn-b49918">
+<p><a href="https://news.cgtn.com/news/3d3d674d7941544e77457a6333566d54/index.html" target="_blank" rel="noopener noreferrer" class="">Putin drives truck to open new Crimea bridge</a>, CGTN, 16 Mei 2018, berdasarkan AFP dan Reuters. <a href="https://priyadi.id/jembatan-kerch/#user-content-fnref-cgtn-b49918" data-footnote-backref="" aria-label="Kembali ke teks" class="data-footnote-backref">↩</a></p>
+</li>
+<li class="anchorTargetStickyNavbar_Vzrq" id="user-content-fn-kamaz-b49918">
+<p><a href="https://www.themoscowtimes.com/2018/05/15/putin-inaugurates-russias-bridge-to-crimea-with-truck-ride-a61457" target="_blank" rel="noopener noreferrer" class="">Putin Inaugurates Russia's Bridge to Crimea with Truck Ride</a>, The Moscow Times, 15 Mei 2018, berdasarkan Reuters. <a href="https://priyadi.id/jembatan-kerch/#user-content-fnref-kamaz-b49918" data-footnote-backref="" aria-label="Kembali ke teks" class="data-footnote-backref">↩</a></p>
+</li>
+<li class="anchorTargetStickyNavbar_Vzrq" id="user-content-fn-36-b49918">
+<p><a href="https://crimea.ria.ru/20180515/1114447852.html" target="_blank" rel="noopener noreferrer" class="">Путин за рулем КамАЗа возглавил колонну строительной техники Крымского моста</a>, RIA Novosti Krym, 15 Mei 2018, mengutip twit pul wartawan Kremlin; juga <a href="https://www.gazetametro.ru/legacy/articles/putin-otkryl-krymskij-most-proehav-po-nemu-za-rulem-kamaza-15-05-2018" target="_blank" rel="noopener noreferrer" class="">Путин открыл Крымский мост, проехав по нему за рулём КамАЗа</a>, Metro, 15 Mei 2018. <a href="https://www.kommersant.ru/doc/3645034" target="_blank" rel="noopener noreferrer" class="">Kommersant</a> menyebut "tiga puluhan" truk, dan <a href="https://www.foxnews.com/world/putin-opens-bridge-linking-southern-russia-with-crimea" target="_blank" rel="noopener noreferrer" class="">AP</a> menyebut "beberapa lusin". <a href="https://priyadi.id/jembatan-kerch/#user-content-fnref-36-b49918" data-footnote-backref="" aria-label="Kembali ke teks" class="data-footnote-backref">↩</a></p>
+</li>
+<li class="anchorTargetStickyNavbar_Vzrq" id="user-content-fn-interfax-b49918">
+<p><a href="https://www.interfax.ru/russia/612744" target="_blank" rel="noopener noreferrer" class="">Автодорожная часть Крымского моста официально открыта</a>, Interfax, 15 Mei 2018. <a href="https://priyadi.id/jembatan-kerch/#user-content-fnref-interfax-b49918" data-footnote-backref="" aria-label="Kembali ke teks" class="data-footnote-backref">↩</a></p>
+</li>
+<li class="anchorTargetStickyNavbar_Vzrq" id="user-content-fn-jalan-b49918">
+<p><a href="https://en.portnews.ru/news/243172" target="_blank" rel="noopener noreferrer" class="">Crimean Bridge road arch connected</a>, PortNews, 31 Juli 2017. Lihat juga <a href="https://en.portnews.ru/news/240757" target="_blank" rel="noopener noreferrer" class="">laporan pra-perakitan lengkung kereta</a>, PortNews, 16 Juni 2017. <a href="https://priyadi.id/jembatan-kerch/#user-content-fnref-jalan-b49918" data-footnote-backref="" aria-label="Kembali ke teks" class="data-footnote-backref">↩</a> <a href="https://priyadi.id/jembatan-kerch/#user-content-fnref-jalan-b49918-2" data-footnote-backref="" aria-label="Kembali ke teks" class="data-footnote-backref">↩<sup>2</sup></a> <a href="https://priyadi.id/jembatan-kerch/#user-content-fnref-jalan-b49918-3" data-footnote-backref="" aria-label="Kembali ke teks" class="data-footnote-backref">↩<sup>3</sup></a></p>
+</li>
+<li class="anchorTargetStickyNavbar_Vzrq" id="user-content-fn-apung-b49918">
+<p><a href="https://en.portnews.ru/news/244604" target="_blank" rel="noopener noreferrer" class="">Laporan pengangkutan lengkung kereta lewat laut</a>, PortNews, 28 Agustus 2017. <a href="https://priyadi.id/jembatan-kerch/#user-content-fnref-apung-b49918" data-footnote-backref="" aria-label="Kembali ke teks" class="data-footnote-backref">↩</a></p>
+</li>
+<li class="anchorTargetStickyNavbar_Vzrq" id="user-content-fn-angkat-b49918">
+<p><a href="https://en.portnews.ru/news/244667" target="_blank" rel="noopener noreferrer" class="">Laporan pengangkatan lengkung kereta</a>, PortNews, 29 Agustus 2017. <a href="https://priyadi.id/jembatan-kerch/#user-content-fnref-angkat-b49918" data-footnote-backref="" aria-label="Kembali ke teks" class="data-footnote-backref">↩</a></p>
+</li>
+</ol>
+</section>]]></content>
+        <author>
+            <name>Priyadi Iman Nurcahyo</name>
+            <uri>https://priyadi.id</uri>
+        </author>
+        <category label="Sains" term="Sains"/>
+        <category label="Militer" term="Militer"/>
+        <category label="Politik" term="Politik"/>
+        <category label="Interaktif" term="Interaktif"/>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Jalan Kembalinya Rezim Lama]]></title>
         <id>https://priyadi.id/rezim-lama/</id>
@@ -2542,54 +2688,6 @@ mencoba mencabut fasilitas yang mereka gunakan untuk memenuhi hasrat emosional
 tersebut, dan mereka akan melakukan resistensi.</p>
 <p>Untuk urusan teori evolusi, biasanya saya hanya bisa memberikan makalah
 <a href="https://bit.ly/membumi" target="_blank" rel="noopener noreferrer" class="">"Membumikan Al-Quran"</a> dari Quraish Shihab.</p>]]></content>
-        <author>
-            <name>Priyadi Iman Nurcahyo</name>
-            <uri>https://priyadi.id</uri>
-        </author>
-        <category label="Agama" term="Agama"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Duduk Bersila]]></title>
-        <id>https://priyadi.id/duduk-bersila/</id>
-        <link href="https://priyadi.id/duduk-bersila/"/>
-        <updated>2025-05-02T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[Pesan untuk guru agama: jangan hukum siswa yang tidak tertib duduk bersila. Bisa jadi tubuh mereka memang tidak tahan.]]></summary>
-        <content type="html"><![CDATA[<p class="drop-cap">Saya memiliki masalah dengan posisi duduk bersila, apalagi dalam waktu lama.
-Jika dilakukan cukup lama, maka kaki akan kesemutan, kepala pusing, dan mata
-berkunang-kunang.</p>
-<p>Dulu pernah mendapat guru agama yang selalu memaksakan siswa-siswanya untuk
-duduk bersila dengan postur yang tertib. Jika <em>selonjoran</em>, kaki tidak dilipat,
-atau lutut dinaikkan, maka dianggap tidak sopan, dan akan ditegur atau bahkan
-mendapatkan hukuman.</p>
-<p><img decoding="async" loading="lazy" alt="Duduk Bersila" src="https://priyadi.id/assets/images/duduk-bersila-36de92de77c0ed9b19682b7f606a9654.jpeg#wide" width="1536" height="1024" class="img_ev3q"></p>
-<p>Beliau tidak menyadari posisi tersebut membuat orang-orang seperti saya sangat
-menderita. Setelah satu jam pelajaran, terkadang kaki tidak bisa dirasakan atau
-kesemutan luar biasa. Perlu istirahat beberapa menit dengan posisi yang enak
-sebelum bisa pulih kembali.</p>
-<p>Jika makan di restoran Sunda, saya selalu memilih duduk di kursi. Jika harus
-lesehan, maka kaki akan saya luruskan, atau <em>selonjoran</em>.</p>
-<p>Ayah saya pernah mengalami stroke saat di posisi duduk bersila. Jadi ada
-kemungkinan masalah tersebut memiliki pengaruh genetik.</p>
-<p>Saya tidak tahu apakah ada orang lain yang mengalami hal yang sama. Tapi dari
-pengamatan saya ke orang-orang sekitar dari dulu sampai sekarang, hanya saya
-yang mengalami hal tersebut. Orang lain sepertinya merasa posisi duduk bersila
-itu nyaman, dan tidak ada masalah dengan posisi tersebut.</p>
-<p>Sebagai perbandingan, posisi duduk tasahud dalam shalat jauh lebih nyaman
-daripada duduk bersila. Dan duduk tasahud akhir lebih nyaman daripada tasahud
-awal. Walaupun posisi tersebut hanya dilakukan sebentar saja, tidak seperti
-duduk bersila yang biasa dilakukan misalnya saat mendengarkan ceramah. Dan
-tentunya masih lebih nyaman <em>selonjoran</em> atau duduk di kursi.</p>
-<p>Jadi setiap kali melihat ada guru agama yang menegur siswa yang tidak tertib
-duduk bersila, hal tersebut menjadi masalah bagi saya.</p>
-<p>Pesan saya untuk guru agama: jangan hukum siswa yang tidak bisa tertib duduk
-bersila, karena mungkin mereka memiliki fisiologi yang berbeda dari siswa yang
-lain. Mereka tidak tertib karena tubuh mereka bereaksi terhadap posisi yang
-mungkin akan berisiko bagi mereka, bukan karena mereka nakal.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="bacaan-lain">Bacaan Lain<a href="https://priyadi.id/duduk-bersila/#bacaan-lain" class="hash-link" aria-label="Taut langsung ke Bacaan Lain" title="Taut langsung ke Bacaan Lain" translate="no">​</a></h2>
-<ul>
-<li class=""><a href="https://klinikpintar.id/blog-pasien/kenapa-duduk-sila-bikin-kaki-sering-kesemutan" target="_blank" rel="noopener noreferrer" class="">Kenapa Duduk Sila Bikin Kaki Sering Kesemutan?</a> - Klinik Pintar</li>
-<li class=""><a href="https://www.halodoc.com/artikel/mitos-atau-fakta-duduk-bersila-berdampak-buruk-untuk-kesehatan" target="_blank" rel="noopener noreferrer" class="">Mitos atau Fakta, Duduk Bersila Berdampak Buruk untuk Kesehatan</a> - Halodoc</li>
-</ul>]]></content>
         <author>
             <name>Priyadi Iman Nurcahyo</name>
             <uri>https://priyadi.id</uri>
