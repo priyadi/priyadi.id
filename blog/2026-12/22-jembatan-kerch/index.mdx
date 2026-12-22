@@ -1,0 +1,193 @@
+---
+title: Menguji Beban Lengkung Jembatan Kerch
+description: Simulator dua bentang lengkung Jembatan Kerch, untuk kereta dan untuk jalan raya. Putuskan penggantung, ubah bebannya, lihat apakah jembatan masih bisa berdiri.
+authors: priyadi
+tags: [sains, militer, politik, interaktif]
+image: ./socialcard.png
+cover:
+  image: ./sampul.png
+socialcard:
+  variant: backdrop
+  image: ./kartu.png
+  position: right center
+  description: Simulator Jembatan Kerch. Putuskan ruas penggantung, ubah bebannya, lihat apakah jembatan masih bisa berdiri.
+style:
+  # Pemandangan Selat Kerch: senja di mode terang, malam di mode gelap. Kertas
+  # halaman adalah warna laut dalam, tempat tulisan berjalan.
+  colors:
+    accent: {light: '#ffc792', dark: '#f2d394'}
+    paper: {light: '#0b2f3a', dark: '#07121c'}
+    surface: {light: '#0f3f4b', dark: '#0e2030'}
+    rule: {light: '#2a5a66', dark: '#22384b'}
+    ink: {light: '#f6efe2', dark: '#e9eef2'}
+    inkSoft: {light: '#b9d0cf', dark: '#a3b4c3'}
+  horizon: ['#ffcf9a', '#d9a98a', '#2b7680', '#0f3d4b']
+  css: |
+    html:root { background: var(--c-paper); color-scheme: dark; }
+    html:root body { background: transparent; }
+    html:root header[class*='masthead'] { background: transparent; }
+    html:root .pemandangan { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+    html:root article > header { padding-bottom: clamp(9rem, 7rem + 10vw, 15rem); margin-bottom: 0; }
+    html:root article > header h1 { text-wrap: balance; }
+---
+
+import Pemandangan from './Pemandangan';
+import JembatanKerch, {PerbandinganLengkung} from './JembatanKerch';
+
+<Pemandangan />
+
+Pada 17 November 2026, melalui sebuah serangan, sebuah lengkung baja Jembatan
+Kerch jatuh ke laut bersama bentang ([*span*](https://en.wikipedia.org/wiki/Span_(engineering))) jalan raya di bawahnya.[^runtuh] Lengkung di
+sebelahnya, yang digunakan oleh jalur kereta, masih berdiri.[^kereta] Kedua
+lengkung ini panjangnya sama, tingginya sama, dan dipasang pada tahun yang sama.
+Tetapi yang satu didesain untuk beban kereta barang, yang satu lagi menyandang
+beban truk dan mobil.
+
+Untuk memahami bagaimana kedua ruas jembatan menahan beban, saya membuat sebuah
+simulator dengan bantuan AI. Simulator dibuat dengan UI mirip game [Bridge
+Builder](https://www.chroniclogic.com/about.htm), permainan pembangunan jembatan
+yang saya mainkan lebih dari dua dekade yang lalu. Hanya saja di sini jembatan
+sudah dibuat, dan kita hanya bisa menghilangkan atau menggandakan ruas.
+
+{/* truncate */}
+
+## Dua lengkung di atas alur pelayaran
+
+Jembatan Kerch, juga disebut Jembatan Krimea, adalah simbol dari penjajahan
+Rusia terhadap Krimea, Ukraina. Karenanya, jembatan ini menjadi salah satu
+target militer utama Ukraina. Jembatan ini terdiri atas dua jembatan yang
+berjajar: empat lajur jalan raya dan dua jalur rel kereta.[^wiki] Bagian jalan
+raya diresmikan Vladimir Putin pada 15 Mei 2018 dan dibuka untuk mobil keesokan
+harinya.[^cgtn] Bagian kereta diresmikan pada 23 Desember 2019.[^wiki]
+
+Putin meresmikannya dengan mengemudikan sendiri sebuah truk KamAZ berwarna
+oranye.[^kamaz] Di belakangnya mengikuti iring-iringan 36 truk proyek, yang
+sekaligus menguji kekuatan jembatan itu.[^36] Iring-iringan itu menempuh 19 km
+dalam 16 menit.[^interfax]
+
+Kedua jembatan didirikan di atas alur pelayaran
+([*fairway*](https://en.wikipedia.org/wiki/Fairway_(navigation))), masing-masing dengan satu
+bentang lengkung sepanjang sekitar 227 meter. Puncak lengkungnya 45 meter di
+atas dasar strukturnya, atau 80 meter di atas permukaan laut, sehingga kapal
+bisa lewat di bawahnya dengan ruang bebas 35 meter.[^jalan]
+
+Ruas kereta dipasang terlebih dahulu. Dengan berat lebih dari 6.000 ton,
+ruas jembatan diapungkan di atas ponton dan ditarik sejauh 5 kilometer oleh
+lebih dari sepuluh kapal pada malam 27–28 Agustus 2017.[^apung] Sesampainya di
+alur pelayaran, 16 dongkrak berkapasitas 650 ton menariknya naik ke ketinggian
+35 meter dalam waktu sekitar 12 jam.[^angkat]
+
+Ruas jalan raya direncanakan lebih ringan, hampir 5.000 ton. Lantai jalannya
+digantung pada 44 kabel, 22 di setiap sisi, berjarak 9,6 meter. Kabel terpendek
+5 meter, yang terpanjang 44 meter, masing-masing setebal 6 cm dengan gaya tarik
+minimum 3.660 kN.[^jalan]
+
+## Simulatornya
+
+Pilih jembatan yang akan disimulasikan di panel bawah simulator, lalu kirimkan beban. Warna
+kuning-merag berarti ditarik
+([*tension*](https://en.wikipedia.org/wiki/Tension_(physics))), warna biru-ungu
+berarti ditekan
+([*compression*](https://en.wikipedia.org/wiki/Compression_(physics))). Semakin
+gelap warnanya, semakin dekat ruas tersebut ke batas kekuatannya.
+
+<Figure
+  width="full"
+  title="Simulator beban dua bentang lengkung Jembatan Kerch"
+  caption="Ketuk penggantung, lengkung, dek, atau rangka untuk mengikuti gayanya di meteran. Ikon di tepi kanan memilih alat: periksa, putuskan, pasang, atau gandakan penggantung, lalu urungkan atau bangun ulang. Pada papan ketik, spasi menjalankan atau menjeda, dan panah kiri dan kanan berpindah bagian. Lendutan digambar diperbesar; atur dengan penggeser."
+  source={<>Bentang dan tinggi lengkung, jumlah dan jarak kabel jalan raya: <a href="https://en.portnews.ru/news/243172">PortNews, 2017</a>. Ukuran dan kekuatan batang: nilai simulasi.</>}>
+
+<JembatanKerch />
+
+</Figure>
+
+Pada lengkung jalan raya, salah satu pilihan lalu lintasnya adalah *Vladimir
+Putin*: sebuah KamAZ oranye memimpin 36 truk di belakangnya, seperti pada hari
+peresmian. Berat truk dan jarak di antaranya adalah nilai simulasi, karena
+sumber-sumber tidak menyebut apakah truk-truk itu bermuatan.
+
+## Yang terlihat di simulator
+
+Lengkungnya hampir selalu biru. Di simulator, jembatan memikul beban dengan cara
+ditekan, seperti busur yang didorong dari atas. Penggantungnya
+([*hanger*](https://en.wikipedia.org/wiki/Tie_(engineering))) umumnya berwarna
+hangat, karena mereka ditarik oleh dek
+([*deck*](https://en.wikipedia.org/wiki/Deck_(bridge))) yang tergantung di
+bawahnya.
+
+Dek tidak hanya menjadi lantai. Di simulator ini, dek juga mengikat kedua kaki
+lengkung agar tidak terdorong melebar. Lengkung semacam ini disebut lengkung
+terikat ([*tied arch*](https://en.wikipedia.org/wiki/Tied-arch_bridge)), dan
+memang begitu jenis bentang kedua jembatan ini.[^wiki] Karena itu, jika beban
+sampai mematahkan dek, lengkungnya ikut ambruk: kakinya tidak lagi dipegangi.
+
+Putuskan satu penggantung, dan dua tetangganya langsung menanggung bebannya.
+Putuskan beberapa yang berdekatan, dan deknya mulai melendut
+([*deflection*](https://en.wikipedia.org/wiki/Deflection_(engineering))) di
+celah tersebut. Pada bentang jalan raya, kabel bisa kendur kalau tidak ditarik. Pada
+bentang kereta, penggantungnya kaku dan bisa ikut ditekan.
+
+<Figure
+  title="Dua bentang lengkung: berat, beban, dan lendutan"
+  caption="Berat bentang adalah angka yang dilaporkan pembangun pada 2017; berat bentang jalan raya masih berupa rencana. Dua baris lainnya dihitung oleh simulator ini."
+  source={<><a href="https://en.portnews.ru/news/244667">PortNews</a> dan <a href="https://en.portnews.ru/news/243172">PortNews</a>, 2017; perhitungan simulator.</>}>
+
+<PerbandinganLengkung />
+
+</Figure>
+
+Di model ini, dek kereta adalah rangka
+([*truss*](https://en.wikipedia.org/wiki/Truss)) baja yang dalam, dan keretanya
+berjalan di dalam rangka itu. Dek jalan raya adalah gelagar
+([*girder*](https://en.wikipedia.org/wiki/Girder)) yang dangkal, digantung pada
+kabel yang ramping. Berat kedua bentang terpaut sekitar seribu ton, tetapi di
+model, bentang kereta menaruh bajanya di tempat yang melawan lentur
+([*bending*](https://en.wikipedia.org/wiki/Bending)). Hasilnya, dengan beban
+yang sama di separuh bentang, dek kereta di simulator melendut jauh lebih
+sedikit.
+
+## Yang nyata dan yang hasil spekulasi
+
+Panjang bentang, tinggi lengkung, dan jumlah serta jarak kabel jalan raya
+berasal dari laporan pembangunnya.[^jalan] Jumlah penggantung lengkung kereta
+(lima belas) dan rangka dek berbentuk W adalah hasil dari pengamatan pada foto,
+bukan data resmi.
+
+Ukuran dan kekuatan setiap batang adalah nilai simulasi, bukan angka jembatan
+yang sebenarnya. Simulator ini bisa menunjukkan bagaimana beban berpindah di
+dalam setiap bentuk, tetapi tidak bisa mengatakan beban apa yang sanggup ditahan
+jembatan yang asli, apalagi menilai kerusakannya.
+
+Yang dihitung adalah lentur, gaya aksial ([*axial
+load*](https://en.wikipedia.org/wiki/Axial_loading)), getaran, dan kabel yang
+kendur, 120 kali per detik, dalam dua dimensi. Kedua sisi jembatan digabung,
+sehingga setiap penggantung di simulator mewakili sepasang penggantung kiri dan
+kanan. Yang tidak dihitung: tekuk
+([*buckling*](https://en.wikipedia.org/wiki/Buckling)), angin, puntir
+([*torsion*](https://en.wikipedia.org/wiki/Torsion_(mechanics))), kelelahan
+logam ([*fatigue*](https://en.wikipedia.org/wiki/Fatigue_(material))), dan
+ledakan.
+
+[^runtuh]: [Crimean Bridge Arch Collapses Into Sea After Fresh Ukrainian Missile Strike](https://www.kyivpost.com/post/90298), Kyiv Post, 17 November 2026. Lihat juga [Ukraine Strikes Crimean Bridge Again—This Time an Entire Road Section Falls Into the Sea](https://united24media.com/war-in-ukraine/ukraine-strikes-crimean-bridge-again-this-time-an-entire-road-section-falls-into-the-sea-24432), United24 Media, 17 November 2026.
+
+[^kereta]: [Ukraine Drones and Missiles Collapse Russia's Kerch Bridge Road Span Days Before Putin, Trump and Xi Meet](https://www.military.com/ukraine-strikes-section-of-russias-crimean-bridge-two-days-before-putin-meets-trump-xi), Military.com, 17 November 2026, mengutip CNN dan Vedomosti.
+
+[^cgtn]: [Putin drives truck to open new Crimea bridge](https://news.cgtn.com/news/3d3d674d7941544e77457a6333566d54/index.html), CGTN, 16 Mei 2018, berdasarkan AFP dan Reuters.
+
+[^kamaz]: [Putin Inaugurates Russia's Bridge to Crimea with Truck Ride](https://www.themoscowtimes.com/2018/05/15/putin-inaugurates-russias-bridge-to-crimea-with-truck-ride-a61457), The Moscow Times, 15 Mei 2018, berdasarkan Reuters.
+
+[^36]: [Путин за рулем КамАЗа возглавил колонну строительной техники Крымского моста](https://crimea.ria.ru/20180515/1114447852.html), RIA Novosti Krym, 15 Mei 2018, mengutip twit pul wartawan Kremlin; juga [Путин открыл Крымский мост, проехав по нему за рулём КамАЗа](https://www.gazetametro.ru/legacy/articles/putin-otkryl-krymskij-most-proehav-po-nemu-za-rulem-kamaza-15-05-2018), Metro, 15 Mei 2018. [Kommersant](https://www.kommersant.ru/doc/3645034) menyebut "tiga puluhan" truk, dan [AP](https://www.foxnews.com/world/putin-opens-bridge-linking-southern-russia-with-crimea) menyebut "beberapa lusin".
+
+[^interfax]: [Автодорожная часть Крымского моста официально открыта](https://www.interfax.ru/russia/612744), Interfax, 15 Mei 2018.
+
+[^wiki]: [Crimean Bridge](https://en.wikipedia.org/wiki/Crimean_Bridge), Wikipedia, diakses 22 Desember 2026.
+
+[^jalan]: [Crimean Bridge road arch connected](https://en.portnews.ru/news/243172), PortNews, 31 Juli 2017. Lihat juga [laporan pra-perakitan lengkung kereta](https://en.portnews.ru/news/240757), PortNews, 16 Juni 2017.
+
+[^apung]: [Laporan pengangkutan lengkung kereta lewat laut](https://en.portnews.ru/news/244604), PortNews, 28 Agustus 2017.
+
+[^angkat]: [Laporan pengangkatan lengkung kereta](https://en.portnews.ru/news/244667), PortNews, 29 Agustus 2017.
+
+[^kyiv]: Kyiv Post, [artikel yang sama](https://www.kyivpost.com/post/90298), bagian latar belakang.
+
+[^serangan]: [2026 Crimean Bridge attacks](https://en.wikipedia.org/wiki/2026_Crimean_Bridge_attacks), Wikipedia, diakses 22 Desember 2026; untuk pergeseran 15 derajat, juga Kyiv Post, [artikel yang sama](https://www.kyivpost.com/post/90298), mengutip kanal Telegram Mash.

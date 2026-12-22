@@ -1,0 +1,500 @@
+/* Simulator di dalam kostum pos: memakai token warna halaman (yang di pos ini
+   sudah warna laut), ditambah beberapa warna milik simulator sendiri. */
+.root {
+  --jk-track: color-mix(in srgb, var(--c-ink) 9%, transparent);
+  --jk-dark: #10181d;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--c-ink);
+}
+
+/* Kendali dan meteran duduk di kolom lebar; panggungnya selebar layar */
+.bar,
+.meter,
+.panel {
+  width: min(var(--w-wide), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.fallback {
+  height: clamp(320px, min(64vh, 95vw), 660px);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-sans);
+  color: var(--c-ink-soft);
+}
+
+.stage {
+  position: relative;
+  height: clamp(320px, min(64vh, 95vw), 660px);
+  overflow: hidden;
+  background: var(--c-paper);
+}
+
+.stage:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: -2px;
+}
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: manipulation;
+}
+
+.verdict {
+  position: absolute;
+  top: 14px;
+  left: max(var(--gutter), (100% - var(--w-wide)) / 2);
+  max-width: min(360px, calc(100% - 2 * var(--gutter) - 52px));
+  padding: 6px 12px;
+  border-radius: 4px;
+  background: var(--jk-dark);
+  color: #f6efe2;
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+.verdict b {
+  display: block;
+  font-size: 1.0625rem;
+  font-weight: 650;
+}
+
+.verdict span {
+  font-size: 0.8125rem;
+  color: #b9d0cf;
+}
+
+.banner {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 28px);
+  padding: 8px 16px;
+  border-radius: 4px;
+  background: #f6efe2;
+  color: var(--jk-dark);
+  text-align: center;
+  font-weight: 500;
+}
+
+.banner:empty {
+  display: none;
+}
+
+/* Tombol: bergaris tipis, tanpa isian; yang aktif dibalik warnanya */
+.root :global(.jk-btn) {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--c-rule);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--c-ink);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.root :global(.jk-btn):hover {
+  border-color: var(--c-ink);
+}
+
+.root :global(.jk-btn)[aria-pressed='true'] {
+  background: var(--c-ink);
+  border-color: var(--c-ink);
+  color: var(--c-paper);
+}
+
+.root :global(.jk-btn):disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.root :global(.jk-btn):focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  padding-block: 4px 14px;
+}
+
+.root .run {
+  min-width: 7.5rem;
+  border-color: var(--c-accent);
+  color: var(--c-accent);
+  font-weight: 650;
+}
+
+.root .run:hover {
+  border-color: var(--c-accent);
+  background: color-mix(in srgb, var(--c-accent) 14%, transparent);
+}
+
+.seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.seg :global(.jk-btn) {
+  flex: 1 1 auto;
+  padding: 0 12px;
+}
+
+/* Pilihan bentang dan lalu lintas, berurutan di kolom kiri panel */
+.pick {
+  margin-top: 10px;
+}
+
+.h.next {
+  margin-top: 20px;
+}
+
+.knobs > .sl:first-child {
+  margin-top: 0;
+}
+
+/* Alat penggantung: kolom tombol ikon di tepi kanan panggung */
+.tools {
+  position: absolute;
+  top: 14px;
+  right: max(var(--gutter), (100% - var(--w-wide)) / 2);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.toolset {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.root .tools :global(.jk-btn) {
+  position: relative;
+  width: 40px;
+  min-height: 40px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--c-paper) 72%, transparent);
+}
+
+.root .tools :global(.jk-btn)[aria-pressed='true'] {
+  background: var(--c-ink);
+}
+
+.root .tools :global(.jk-btn) svg {
+  display: block;
+}
+
+/* Nama alat muncul di sebelah kiri saat disentuh atau difokuskan */
+.root .tools :global(.jk-btn)::after {
+  content: attr(data-tip);
+  position: absolute;
+  right: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: var(--jk-dark);
+  color: #f6efe2;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s;
+}
+
+.root .tools :global(.jk-btn):hover::after,
+.root .tools :global(.jk-btn):focus-visible::after {
+  opacity: 1;
+}
+
+.h {
+  margin: 0;
+  font-weight: 650;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.note {
+  margin: 6px 0 12px;
+  font-size: 0.875rem;
+  color: var(--c-ink-soft);
+}
+
+.meter {
+  padding-block: 0 4px;
+}
+
+.meter > .top,
+.meter + .panel {
+  border-top: 1px solid var(--c-rule);
+}
+
+.meter > .top {
+  padding-top: 18px;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.top .seg :global(.jk-btn) {
+  flex: 0 1 auto;
+  min-height: 34px;
+}
+
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font-size: 0.8125rem;
+  color: var(--c-ink-soft);
+}
+
+.keys span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.keys i {
+  width: 80px;
+  height: 10px;
+  border-radius: 2px;
+  border: 1px solid var(--jk-dark);
+}
+
+.ties {
+  position: relative;
+  display: flex;
+  gap: clamp(1px, 0.4vw, 5px);
+  height: 140px;
+  margin-top: 30px;
+  border-bottom: 1px solid var(--c-ink-soft);
+}
+
+.ties::before {
+  content: 'Putus di garis ini';
+  position: absolute;
+  inset: -22px 0 auto;
+  height: 22px;
+  border-bottom: 2px dashed #ff6a50;
+  font-size: 0.75rem;
+  line-height: 18px;
+  color: #ffb3a3;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ties button {
+  flex: 1;
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-radius: 2px 2px 0 0;
+  background: var(--jk-track);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.ties button:hover {
+  background: color-mix(in srgb, var(--c-ink) 14%, var(--jk-track));
+}
+
+.ties button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--c-ink) 26%, var(--jk-track));
+}
+
+.ties button:global(.gone) {
+  background: repeating-linear-gradient(135deg, var(--c-paper) 0 5px, var(--c-rule) 5px 7px);
+}
+
+.ties i {
+  position: absolute;
+  inset: 0;
+  transform-origin: bottom;
+  transform: scaleY(0);
+}
+
+.ties u {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--c-ink);
+}
+
+.nums {
+  display: flex;
+  gap: clamp(1px, 0.4vw, 5px);
+  font-size: 0.75rem;
+  color: var(--c-ink-soft);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.nums span {
+  flex: 1;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .nums :global(.m) {
+    visibility: hidden;
+  }
+}
+
+.read {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.6fr);
+  gap: 12px 20px;
+  padding-block: 14px 20px;
+  align-items: end;
+}
+
+.read b {
+  display: block;
+  font-size: 1.625rem;
+  font-weight: 650;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.read span {
+  font-size: 0.8125rem;
+  color: var(--c-ink-soft);
+}
+
+.read canvas {
+  width: 100%;
+  height: 60px;
+  display: block;
+}
+
+@media (max-width: 760px) {
+  .read {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tr {
+    grid-column: 1 / -1;
+  }
+  .ties {
+    height: 110px;
+  }
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 32px;
+  padding-block: 20px 4px;
+}
+
+@media (max-width: 860px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sl {
+  display: block;
+  margin-top: 14px;
+  font-size: 0.875rem;
+}
+
+.sl output {
+  float: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.sl input {
+  width: 100%;
+  height: 30px;
+  margin: 0;
+  display: block;
+  accent-color: var(--c-ink);
+}
+
+/* Perbandingan dua bentang */
+.bars {
+  display: grid;
+  gap: 18px;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+}
+
+.barh {
+  margin: 0 0 6px;
+  font-weight: 650;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 5.5em minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.row div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.row i {
+  display: block;
+  flex: none;
+  height: 22px;
+  border-radius: 2px;
+}
+
+.row b {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.rail {
+  background: var(--jk-c-rail);
+}
+
+.road {
+  background: var(--jk-c-road);
+}
+
+.bars {
+  --jk-c-rail: #7fb6bd;
+  --jk-c-road: #ffb27a;
+}
+
+html[data-theme='dark'] .bars {
+  --jk-c-rail: #8fb4d6;
+  --jk-c-road: #e9c27a;
+}
