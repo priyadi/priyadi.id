@@ -31,6 +31,16 @@ bahasa:
   permalink: /bahasa
   description: Bahasa, istilah, dan asal-usulnya.
 
+sains:
+  label: Sains
+  permalink: /sains
+  description: Ilmu pengetahuan, rekayasa, dan cara kerja benda di sekitar kita.
+
+militer:
+  label: Militer
+  permalink: /militer
+  description: Perang, pertahanan, dan persenjataan.
+
 teknologi-informasi:
   label: Teknologi Informasi
   permalink: /teknologi-informasi
