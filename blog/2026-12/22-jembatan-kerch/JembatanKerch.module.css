@@ -174,7 +174,7 @@
   margin-top: 0;
 }
 
-/* Alat penggantung: kolom tombol ikon di tepi kanan panggung */
+/* Alat: kolom tombol ikon di tepi kanan panggung */
 .tools {
   position: absolute;
   top: 14px;
@@ -206,6 +206,14 @@
 
 .root .tools :global(.jk-btn) svg {
   display: block;
+}
+
+/* Layar sempit: panggungnya pendek, kolom tujuh tombol harus tetap muat */
+@media (max-width: 380px) {
+  .root .tools :global(.jk-btn) {
+    width: 36px;
+    min-height: 36px;
+  }
 }
 
 /* Nama alat muncul di sebelah kiri saat disentuh atau difokuskan */

@@ -27,7 +27,7 @@ function Simulator(): ReactNode {
           <span />
         </div>
         <div id="jk-banner" className={styles.banner} role="status" aria-live="polite" />
-        <div className={styles.tools} role="toolbar" aria-label="Alat penggantung" aria-orientation="vertical">
+        <div className={styles.tools} role="toolbar" aria-label="Alat" aria-orientation="vertical">
           <div id="jk-tools" className={styles.toolset} />
           <div className={styles.toolset}>
             <button type="button" className="jk-btn" id="jk-undo" aria-label="Urungkan" data-tip="Urungkan" />
