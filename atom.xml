@@ -12,7 +12,7 @@
         <id>https://priyadi.id/jembatan-kerch/</id>
         <link href="https://priyadi.id/jembatan-kerch/"/>
         <updated>2026-12-22T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[Simulator dua bentang lengkung Jembatan Kerch, untuk kereta dan untuk jalan raya. Putuskan penggantung, ubah bebannya, lihat apakah jembatan masih bisa berdiri.]]></summary>
+        <summary type="html"><![CDATA[Simulator dua bentang lengkung Jembatan Kerch, untuk kereta dan untuk jalan raya. Putuskan ruas, buat ledakan, ubah bebannya, lihat apakah jembatan masih bisa berdiri.]]></summary>
         <content type="html"><![CDATA[
 <p class="drop-cap">Pada 17 November 2026, melalui sebuah serangan, sebuah lengkung baja Jembatan
 Kerch jatuh ke laut bersama bentang (<a href="https://en.wikipedia.org/wiki/Span_(engineering)" target="_blank" rel="noopener noreferrer" class=""><em>span</em></a>) jalan raya di bawahnya.<sup><a href="https://priyadi.id/jembatan-kerch/#user-content-fn-runtuh-b49918" id="user-content-fnref-runtuh-b49918" data-footnote-ref="true" aria-describedby="footnote-label" class="anchorTargetStickyNavbar_Vzrq">1</a></sup> Lengkung di
@@ -58,7 +58,7 @@ kuning-merag berarti ditarik
 berarti ditekan
 (<a href="https://en.wikipedia.org/wiki/Compression_(physics)" target="_blank" rel="noopener noreferrer" class=""><em>compression</em></a>). Semakin
 gelap warnanya, semakin dekat ruas tersebut ke batas kekuatannya.</p>
-<figure class="figure bleed-full"><p class="figure__title">Simulator beban dua bentang lengkung Jembatan Kerch</p><div class="figure__content"><div class="fallback_fMdW">Memuat simulator…</div></div><figcaption class="figure__caption">Ketuk penggantung, lengkung, dek, atau rangka untuk mengikuti gayanya di meteran. Ikon di tepi kanan memilih alat: periksa, putuskan, pasang, atau gandakan penggantung, lalu urungkan atau bangun ulang. Pada papan ketik, spasi menjalankan atau menjeda, dan panah kiri dan kanan berpindah bagian. Lendutan digambar diperbesar; atur dengan penggeser.<span class="figure__source">Sumber: <!-- -->Bentang dan tinggi lengkung, jumlah dan jarak kabel jalan raya: <a href="https://en.portnews.ru/news/243172" target="_blank" rel="noopener noreferrer" class="">PortNews, 2017</a>. Ukuran dan kekuatan batang: nilai simulasi.</span></figcaption></figure>
+<figure class="figure bleed-full"><p class="figure__title">Simulator beban dua bentang lengkung Jembatan Kerch</p><div class="figure__content"><div class="fallback_fMdW">Memuat simulator…</div></div><figcaption class="figure__caption">Ketuk penggantung, lengkung, dek, atau rangka untuk mengikuti gayanya di meteran. Ikon di tepi kanan memilih alat: periksa, putuskan, pasang, atau gandakan penggantung, ledakkan satu titik, lalu urungkan atau bangun ulang. Pada papan ketik, spasi menjalankan atau menjeda, dan panah kiri dan kanan berpindah bagian. Lendutan digambar diperbesar; atur dengan penggeser.<span class="figure__source">Sumber: <!-- -->Bentang dan tinggi lengkung, jumlah dan jarak kabel jalan raya: <a href="https://en.portnews.ru/news/243172" target="_blank" rel="noopener noreferrer" class="">PortNews, 2017</a>. Ukuran dan kekuatan batang: nilai simulasi.</span></figcaption></figure>
 <p>Pada lengkung jalan raya, salah satu pilihan lalu lintasnya adalah <em>Vladimir
 Putin</em>: sebuah KamAZ oranye memimpin 36 truk di belakangnya, seperti pada hari
 peresmian. Berat truk dan jarak di antaranya adalah nilai simulasi, karena
@@ -80,6 +80,11 @@ Putuskan beberapa yang berdekatan, dan deknya mulai melendut
 (<a href="https://en.wikipedia.org/wiki/Deflection_(engineering)" target="_blank" rel="noopener noreferrer" class=""><em>deflection</em></a>) di
 celah tersebut. Pada bentang jalan raya, kabel bisa kendur kalau tidak ditarik. Pada
 bentang kereta, penggantungnya kaku dan bisa ikut ditekan.</p>
+<p>Alat ledakkan tidak memutus apa pun secara langsung, kecuali penggantung yang
+tepat terkena. Bagian di sekitar titik ledakan kehilangan sebagian kekuatan dan
+kekakuannya, makin dekat makin banyak, dan simulator menghitung ulang ke mana
+bebannya pindah. Bisa jadi jembatan masih berdiri, tetapi tidak lagi sanggup
+dilalui lalu lintas yang tadinya aman.</p>
 <figure class="figure"><p class="figure__title">Dua bentang lengkung: berat, beban, dan lendutan</p><div class="figure__content"><div class="bars_HrHu"><div><p class="barh__sFW">Berat bentang, ton</p><div class="row_UpZL"><span>Kereta</span><div><i class="rail_qNnt" style="width:62%"></i><b>lebih dari 6.000</b></div></div><div class="row_UpZL"><span>Jalan raya</span><div><i class="road_wu7i" style="width:51.66666666666667%"></i><b>hampir 5.000</b></div></div></div><div><p class="barh__sFW">Lalu lintas terberat di model, ton per meter</p><div class="row_UpZL"><span>Kereta</span><div><i class="rail_qNnt" style="width:62%"></i><b>12,4</b></div></div><div class="row_UpZL"><span>Jalan raya</span><div><i class="road_wu7i" style="width:45.33021442495126%"></i><b>9,1</b></div></div></div><div><p class="barh__sFW">Lendutan simulasi, beban berat yang sama di separuh bentang, mm</p><div class="row_UpZL"><span>Kereta</span><div><i class="rail_qNnt" style="width:7.6962249588218805%"></i><b>49</b></div></div><div class="row_UpZL"><span>Jalan raya</span><div><i class="road_wu7i" style="width:62%"></i><b>397</b></div></div></div></div></div><figcaption class="figure__caption">Berat bentang adalah angka yang dilaporkan pembangun pada 2017; berat bentang jalan raya masih berupa rencana. Dua baris lainnya dihitung oleh simulator ini.<span class="figure__source">Sumber: <a href="https://en.portnews.ru/news/244667" target="_blank" rel="noopener noreferrer" class="">PortNews</a> dan <a href="https://en.portnews.ru/news/243172" target="_blank" rel="noopener noreferrer" class="">PortNews</a>, 2017; perhitungan simulator.</span></figcaption></figure>
 <p>Di model ini, dek kereta adalah rangka
 (<a href="https://en.wikipedia.org/wiki/Truss" target="_blank" rel="noopener noreferrer" class=""><em>truss</em></a>) baja yang dalam, dan keretanya
@@ -106,8 +111,9 @@ sehingga setiap penggantung di simulator mewakili sepasang penggantung kiri dan
 kanan. Yang tidak dihitung: tekuk
 (<a href="https://en.wikipedia.org/wiki/Buckling" target="_blank" rel="noopener noreferrer" class=""><em>buckling</em></a>), angin, puntir
 (<a href="https://en.wikipedia.org/wiki/Torsion_(mechanics)" target="_blank" rel="noopener noreferrer" class=""><em>torsion</em></a>), kelelahan
-logam (<a href="https://en.wikipedia.org/wiki/Fatigue_(material)" target="_blank" rel="noopener noreferrer" class=""><em>fatigue</em></a>), dan
-ledakan.</p>
+logam (<a href="https://en.wikipedia.org/wiki/Fatigue_(material)" target="_blank" rel="noopener noreferrer" class=""><em>fatigue</em></a>). Ledakan
+di simulator hanyalah penyederhanaan: jangkauan dan besar pelemahannya adalah
+nilai simulasi, dan gelombang kejut, panas, serta serpihannya tidak dihitung.</p>
 <!-- -->
 <!-- -->
 <section data-footnotes="true" class="footnotes"><h2 class="anchor anchorTargetStickyNavbar_Vzrq sr-only" id="footnote-label">Catatan kaki<a href="https://priyadi.id/jembatan-kerch/#footnote-label" class="hash-link" aria-label="Taut langsung ke Catatan kaki" title="Taut langsung ke Catatan kaki" translate="no">​</a></h2>
