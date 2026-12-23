@@ -25,7 +25,8 @@ beban truk dan mobil.</p>
 simulator dengan bantuan AI. Simulator dibuat dengan UI mirip game <a href="https://www.chroniclogic.com/about.htm" target="_blank" rel="noopener noreferrer" class="">Bridge
 Builder</a>, permainan pembangunan jembatan
 yang saya mainkan lebih dari dua dekade yang lalu. Hanya saja di sini jembatan
-sudah dibuat, dan kita hanya bisa menghilangkan atau menggandakan ruas.</p>
+sudah dibuat, dan kita hanya bisa menghilangkan atau menggandakan ruas, dan
+membuat efek ledakan.</p>
 <!-- -->
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="dua-lengkung-di-atas-alur-pelayaran">Dua lengkung di atas alur pelayaran<a href="https://priyadi.id/jembatan-kerch/#dua-lengkung-di-atas-alur-pelayaran" class="hash-link" aria-label="Taut langsung ke Dua lengkung di atas alur pelayaran" title="Taut langsung ke Dua lengkung di atas alur pelayaran" translate="no">​</a></h2>
 <p>Jembatan Kerch, juga disebut Jembatan Krimea, adalah simbol dari penjajahan
@@ -54,7 +55,7 @@ digantung pada 44 kabel, 22 di setiap sisi, berjarak 9,6 meter. Kabel terpendek
 minimum 3.660 kN.<sup><a href="https://priyadi.id/jembatan-kerch/#user-content-fn-jalan-b49918" id="user-content-fnref-jalan-b49918-2" data-footnote-ref="true" aria-describedby="footnote-label" class="anchorTargetStickyNavbar_Vzrq">8</a></sup></p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="simulatornya">Simulatornya<a href="https://priyadi.id/jembatan-kerch/#simulatornya" class="hash-link" aria-label="Taut langsung ke Simulatornya" title="Taut langsung ke Simulatornya" translate="no">​</a></h2>
 <p>Pilih jembatan yang akan disimulasikan di panel bawah simulator, lalu kirimkan beban. Warna
-kuning-merag berarti ditarik
+kuning-merah berarti ditarik
 (<a href="https://en.wikipedia.org/wiki/Tension_(physics)" target="_blank" rel="noopener noreferrer" class=""><em>tension</em></a>), warna biru-ungu
 berarti ditekan
 (<a href="https://en.wikipedia.org/wiki/Compression_(physics)" target="_blank" rel="noopener noreferrer" class=""><em>compression</em></a>). Semakin
@@ -68,7 +69,7 @@ sumber-sumber tidak menyebut apakah truk-truk itu bermuatan.</p>
 <p>Lengkungnya hampir selalu biru. Di simulator, jembatan memikul beban dengan cara
 ditekan, seperti busur yang didorong dari atas. Penggantungnya
 (<a href="https://en.wikipedia.org/wiki/Tie_(engineering)" target="_blank" rel="noopener noreferrer" class=""><em>hanger</em></a>) umumnya berwarna
-hangat, karena mereka ditarik oleh dek
+kuning-oranye, karena mereka ditarik oleh dek
 (<a href="https://en.wikipedia.org/wiki/Deck_(bridge)" target="_blank" rel="noopener noreferrer" class=""><em>deck</em></a>) yang tergantung di
 bawahnya.</p>
 <p>Dek tidak hanya menjadi lantai. Di simulator ini, dek juga mengikat kedua kaki
@@ -96,7 +97,7 @@ model, bentang kereta menaruh bajanya di tempat yang melawan lentur
 (<a href="https://en.wikipedia.org/wiki/Bending" target="_blank" rel="noopener noreferrer" class=""><em>bending</em></a>). Hasilnya, dengan beban
 yang sama di separuh bentang, dek kereta di simulator melendut jauh lebih
 sedikit.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="yang-nyata-dan-yang-hasil-spekulasi">Yang nyata dan yang hasil spekulasi<a href="https://priyadi.id/jembatan-kerch/#yang-nyata-dan-yang-hasil-spekulasi" class="hash-link" aria-label="Taut langsung ke Yang nyata dan yang hasil spekulasi" title="Taut langsung ke Yang nyata dan yang hasil spekulasi" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="yang-nyata-dan-yang-rekaan">Yang nyata dan yang rekaan<a href="https://priyadi.id/jembatan-kerch/#yang-nyata-dan-yang-rekaan" class="hash-link" aria-label="Taut langsung ke Yang nyata dan yang rekaan" title="Taut langsung ke Yang nyata dan yang rekaan" translate="no">​</a></h2>
 <p>Panjang bentang, tinggi lengkung, dan jumlah serta jarak kabel jalan raya
 berasal dari laporan pembangunnya.<sup><a href="https://priyadi.id/jembatan-kerch/#user-content-fn-jalan-b49918" id="user-content-fnref-jalan-b49918-3" data-footnote-ref="true" aria-describedby="footnote-label" class="anchorTargetStickyNavbar_Vzrq">8</a></sup> Jumlah penggantung lengkung kereta
 (lima belas) dan rangka dek berbentuk W adalah hasil dari pengamatan pada foto,
